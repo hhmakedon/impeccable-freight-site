@@ -1,6 +1,6 @@
 # Impeccable Freight: website
 
-Static marketing site for Impeccable Freight (enclosed exotic, luxury and collector car transport, Chicago and nationwide). Built with [Astro](https://astro.build). Fonts and photos are served with the site.
+Static marketing site for Impeccable Freight (enclosed exotic, luxury and collector car transport, Chicago and nationwide). Built with [Astro](https://astro.build). Fonts and illustrations are served with the site.
 
 ## Run locally
 
@@ -36,7 +36,7 @@ Use `PUBLIC_SITE_URL` for any other preview host. Without it, the build uses the
 - `src/pages/`: page templates; `sitemap.xml.ts`, `robots.txt.ts` and `llms.txt.ts` generate those files.
 - `src/styles/global.css`: palette (Obsidian, Graphite, Porcelain, Champagne Gold `#C8A96A`), type (Cormorant Garamond and Inter), camo texture utilities.
 - `public/patterns/`: the camo signature texture (full-tone, overlay and pale variants, 600px seamless tiles). The master tile is `../brand/camo-tile.svg`.
-- `public/photos/`: WebP copies of selected [Auto Fury LLC gallery](https://www.autofuryllc.com/gallery.html) photos. The site credits these as enclosed transport examples.
+- `public/illustrations/` contains original AI-generated transport illustrations in WebP format.
 - `scripts/gen-camo.py`: regenerates all camo tiles. Edit the colors, `TARGET` shares, seed or scale, then run `python scripts/gen-camo.py` (needs numpy and scikit-image).
 - `public/og-image.png`: social share image (1200×630), rendered from `scripts/og.html`.
 
@@ -105,4 +105,4 @@ The dealer and contact forms still use the local preview fallback (`impeccable_d
 - [ ] `leads.formAction`: replace `[FORMSUBMIT_RANDOM_STRING]` after FormSubmit activation
 
 **Imagery**
-- [ ] Add Impeccable Freight photos as they become available. Keep source credit on Auto Fury photos that remain on the site.
+- [ ] Add Impeccable Freight photos as they become available.

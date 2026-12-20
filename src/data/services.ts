@@ -35,7 +35,7 @@ export const services: Service[] = [
       { q: 'Is enclosed transport really safer than open?', a: 'Both move cars every day, but enclosed transport shields the vehicle from weather, road debris and public view for the whole trip. For high-value, low-clearance or freshly detailed cars it is the standard.' },
       { q: 'Will my car be loaded with a liftgate?', a: 'Tell us about ride height and any splitter or aero in the quote form. When a liftgate is needed, we book only carriers that have one.' },
     ],
-    photo: 'shared-enclosed',
+    photo: 'shared-trailer',
   },
   {
     slug: 'single-car-enclosed',
@@ -56,7 +56,7 @@ export const services: Service[] = [
       { q: 'How is single-car different from shared enclosed?', a: 'Shared enclosed puts several vehicles in one trailer. Single-car dedicates the trailer and the schedule to your vehicle alone.' },
       { q: 'Is it worth the extra cost?', a: 'For extremely valuable, rare or time-critical cars, many owners decide it is. We will quote both options so you can compare.' },
     ],
-    photo: 'yellow-coupe-enclosed',
+    photo: 'enclosed-trailer-hero',
     quoteType: 'single',
   },
   {
@@ -78,7 +78,7 @@ export const services: Service[] = [
       { q: 'My car has a nose-lift system. What should I do?', a: 'Note it in the quote form. We include it in the carrier briefing so the driver uses it during loading.' },
       { q: 'Can you ship a car that is not road-registered?', a: 'Often, yes. Tell us the situation and we will confirm what paperwork the carrier needs.' },
     ],
-    photo: 'sports-car-liftgate',
+    photo: 'liftgate-loading',
   },
   {
     slug: 'classic-collector-car-shipping',
@@ -99,7 +99,7 @@ export const services: Service[] = [
       { q: 'Can I ship parts or accessories in the car?', a: 'Carrier cargo insurance typically covers the vehicle, not loose contents. Ask us before packing anything inside.' },
       { q: 'Do you handle multiple cars from one collection?', a: 'Yes. Add each vehicle in the quote form or contact us for a collection move.' },
     ],
-    photo: 'red-classic-loading',
+    photo: 'liftgate-loading',
   },
   {
     slug: 'dealer-auction-transport',
@@ -120,7 +120,7 @@ export const services: Service[] = [
       { q: 'Do you offer dealer accounts?', a: 'Yes. Apply through the Dealers page and we will set up your account details.' },
       { q: 'Can you pick up from auctions?', a: 'Yes. Include the auction name, lot number and release details in your request.' },
     ],
-    photo: 'double-deck-trailer',
+    photo: 'shared-trailer',
     quoteType: 'dealer',
   },
   {
@@ -141,7 +141,7 @@ export const services: Service[] = [
     faqs: [
       { q: 'Can you guarantee an arrival time?', a: 'We build schedules with buffer and confirm windows in writing. Exact guarantees depend on route and carrier, and we will be clear about what is and is not guaranteed before you book.' },
     ],
-    photo: 'red-coupe-liftgate',
+    photo: 'liftgate-loading',
   },
   {
     slug: 'expedited-enclosed',
@@ -160,6 +160,6 @@ export const services: Service[] = [
     faqs: [
       { q: 'How fast can you pick up?', a: 'It depends on the lane and equipment needed. Submit a quote with your earliest date and we will tell you honestly what is achievable.' },
     ],
-    photo: 'night-loading',
+    photo: 'enclosed-carrier-exterior',
   },
 ];

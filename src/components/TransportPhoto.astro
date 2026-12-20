@@ -1,23 +1,22 @@
 ---
-import { autoFuryGallery, transportPhotos, type TransportPhotoId } from '../data/photos';
+import { transportPhotos, type TransportPhotoId } from '../data/photos';
 import { sitePath } from '../urls';
 
 interface Props {
   photo: TransportPhotoId;
   height?: string;
-  showCredit?: boolean;
+  showCaption?: boolean;
 }
 
-const { photo, height = '360px', showCredit = true } = Astro.props;
+const { photo, height = '360px', showCaption = true } = Astro.props;
 ---
 <figure class="transport-photo" style={`--photo-height: ${height}`}>
-  <img src={sitePath(`/photos/${photo}.webp`)} alt={transportPhotos[photo]} loading="lazy" decoding="async" />
-  {showCredit && <figcaption>Enclosed transport example · <a href={autoFuryGallery}>Auto Fury LLC</a></figcaption>}
+  <img src={sitePath(`/illustrations/${photo}.webp`)} alt={transportPhotos[photo]} loading="lazy" decoding="async" />
+  {showCaption && <figcaption>AI-generated illustration</figcaption>}
 </figure>
 
 <style>
   .transport-photo { margin: 0; min-width: 0; }
   img { display: block; width: 100%; height: clamp(15rem, 50vw, var(--photo-height)); object-fit: cover; border-radius: var(--radius); background: var(--obsidian); }
   figcaption { margin-top: .5rem; font-size: .875rem; }
-  figcaption a { color: inherit; text-underline-offset: .15em; }
 </style>

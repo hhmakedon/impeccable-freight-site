@@ -12,7 +12,6 @@ import PriceTable from '../components/PriceTable.astro';
 import { site, proof, terms, pricing, isPlaceholder } from '../config';
 import { routes } from '../data/routes';
 import { generalFaqs } from '../data/faqs';
-import { autoFuryGallery } from '../data/photos';
 
 const paths = [
   { icon: 'key', title: 'Private owners & collectors', text: 'Enclosed, door-to-door transport for the car you care about most.', href: '/quote/?audience=private' },
@@ -42,7 +41,7 @@ const testimonials = proof.testimonials.filter((testimonial) => !isPlaceholder(t
 <Base title={site.name}>
   <section class="hero">
     <div class="hero-bg" aria-hidden="true">
-      <img src={sitePath('/photos/enclosed-trailer-hero.webp')} alt="" fetchpriority="high" />
+      <img src={sitePath('/illustrations/enclosed-trailer-hero.webp')} alt="" fetchpriority="high" />
       <div class="hero-camo" aria-hidden="true"></div>
     </div>
     <div class="container hero-grid">
@@ -142,11 +141,11 @@ const testimonials = proof.testimonials.filter((testimonial) => !isPlaceholder(t
   <section class="section dark">
     <div class="container">
       <h2>Inside enclosed transport</h2>
-      <p class="muted">Liftgate loading, shared trailer space and residential delivery examples photographed by <a href={autoFuryGallery}>Auto Fury LLC</a>.</p>
+      <p class="muted">AI-generated examples of liftgate loading, shared trailer space and enclosed carrier equipment.</p>
       <div class="grid g3" style="margin-top:2rem">
-        <TransportPhoto photo="red-coupe-liftgate" height="280px" showCredit={false} />
-        <TransportPhoto photo="shared-enclosed" height="280px" showCredit={false} />
-        <TransportPhoto photo="residential-delivery" height="280px" showCredit={false} />
+        <TransportPhoto photo="liftgate-loading" height="280px" showCaption={false} />
+        <TransportPhoto photo="shared-trailer" height="280px" showCaption={false} />
+        <TransportPhoto photo="enclosed-carrier-exterior" height="280px" showCaption={false} />
       </div>
     </div>
   </section>

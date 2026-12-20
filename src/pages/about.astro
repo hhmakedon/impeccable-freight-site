@@ -1,0 +1,46 @@
+---
+import { sitePath } from '../urls';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TransportPhoto from '../components/TransportPhoto.astro';
+import CtaBand from '../components/CtaBand.astro';
+import P from '../components/P.astro';
+import { founder, proof, site } from '../config';
+const crumbs = [{ href: '/about/', label: 'About' }];
+---
+<Base title="About" description="Impeccable Freight is a Chicago-area broker arranging enclosed transport for exotic, luxury and collector cars with vetted enclosed carriers." crumbs={crumbs}>
+  <PageHero eyebrow="About" title="A quieter, more precise way to move exceptional cars" lead="Based near Lombard, Illinois, Impeccable Freight focuses on enclosed transport for exotic, luxury and collector cars." crumbs={crumbs} />
+  <section class="section dark camo-dark">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2>Built around one standard</h2>
+        <p class="lead">We started Impeccable Freight for owners and dealers who want specifics, not adjectives: exactly who is carrying the car, how it will be loaded, and what happens at every step.</p>
+        <p><span class="ph">{founder.note}</span></p>
+        <p class="small muted">{founder.name}, {founder.title}</p>
+        <p class="small muted">Team experience: <P v={proof.teamExperience} /></p>
+      </div>
+      <TransportPhoto photo="sports-car-taillights" height="420px" />
+    </div>
+  </section>
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container grid g3">
+      <div class="card card-camo"><h3>Enclosed only</h3><p>We arrange enclosed transport exclusively, because the cars we move deserve nothing less.</p></div>
+      <div class="card card-camo"><h3>Verified, every time</h3><p>Carrier authority and insurance are checked at onboarding and again at dispatch.</p></div>
+      <div class="card card-camo"><h3>One accountable contact</h3><p>One specialist owns your shipment from first question to final sign-off.</p></div>
+    </div>
+  </section>
+  <section class="section graphite">
+    <div class="container split rev">
+      <div>
+        <span class="eyebrow">Where we are</span>
+        <h2>Chicagoland roots, national reach</h2>
+        <p class="lead">We are based near Lombard in DuPage County and arrange enclosed transport across the contiguous United States, with particular depth on the lanes Chicago owners use most.</p>
+        <a class="link-arrow" href={sitePath('/locations/chicago-exotic-car-transport/')}>Chicago exotic car transport →</a>
+      </div>
+      <TransportPhoto photo="urban-pickup" height="340px" />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

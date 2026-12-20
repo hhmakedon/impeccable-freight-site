@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import P from '../components/P.astro';
+import { credentials, proof, founder, ops } from '../config';
+const crumbs = [{ href: '/why-impeccable/', label: 'Why Impeccable' }];
+const standard = [
+  { icon: 'shield', t: 'Insurance verification', d: 'Every carrier\'s cargo insurance is verified directly, with limits matched to your car\'s declared value. We send you the certificate before pickup.' },
+  { icon: 'doc', t: 'FMCSA authority checks', d: 'Active operating authority confirmed on FMCSA records at onboarding, and again at dispatch, not just once.' },
+  { icon: 'trailer', t: 'Enclosed only', d: 'Hard-sided enclosed trailers only. Your car is never placed on an open carrier.' },
+  { icon: 'lift', t: 'Equipment matched to the car', d: 'Hydraulic liftgate for low-clearance cars, wheel-only soft straps, and enough interior room for the vehicle.' },
+  { icon: 'star', t: 'Safety record & experience', d: 'Satisfactory safety and inspection history, plus demonstrated experience with exotic, luxury and collector vehicles.' },
+  { icon: 'id', t: 'Carrier named before pickup', d: 'You receive the carrier\'s company name, USDOT number, driver contact and certificate of insurance, and you approve the carrier, before your car is touched.' },
+  { icon: 'phone', t: 'Single point of contact', d: 'One specialist owns your shipment from quote to delivery. No call centers, no hand-offs.' },
+  { icon: 'camera', t: 'Documented condition', d: 'Photo inspection at pickup and delivery, recorded on the Bill of Lading.' },
+];
+---
+<Base title="Why Impeccable" description="How Impeccable Freight vets enclosed carriers: insurance verification, FMCSA checks, enclosed-only equipment, carrier named before pickup and a single point of contact." crumbs={crumbs}>
+  <PageHero eyebrow="Why Impeccable" title="Our carrier vetting standard" lead="See what we check before assigning an enclosed carrier to your car." crumbs={crumbs} />
+  <section class="section dark camo-dark">
+    <div class="container">
+      <span class="eyebrow">Our carrier standard</span>
+      <h2>Eight checks before any carrier touches your car</h2>
+      <div class="grid g2" style="margin-top:2rem">
+        {standard.map((s) => (<div class="card card-camo"><Icon name={s.icon} /><h3>{s.t}</h3><p class="muted">{s.d}</p></div>))}
+      </div>
+      <p class="small muted" style="margin-top:1.5rem">Minimum partner cargo limit: <P v={credentials.minPartnerCargoLimit} /></p>
+    </div>
+  </section>
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Credentials</span>
+        <h2>Check us before you book</h2>
+        <p>Look up any car shipper on the FMCSA SAFER database before handing over your keys, including us, and including the carrier we assign.</p>
+        <div class="table-wrap">
+          <table>
+            <tbody>
+              <tr><th scope="row">Broker MC number</th><td><P v={credentials.brokerMC} /></td></tr>
+              <tr><th scope="row">USDOT number</th><td><P v={credentials.brokerUSDOT} /></td></tr>
+              <tr><th scope="row">Broker bond (BMC-84)</th><td><P v={credentials.bond} /></td></tr>
+              <tr><th scope="row">Contingent cargo coverage</th><td><P v={credentials.contingentCargo} /></td></tr>
+              <tr><th scope="row">FMCSA SAFER</th><td>{credentials.brokerSaferUrl ? <a href={credentials.brokerSaferUrl} target="_blank" rel="noopener">View record ↗</a> : <span class="ph">{ops.saferLinkMissing}</span>}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card card-camo">
+        <span class="eyebrow">How to verify any car shipper</span>
+        <ol class="small">
+          <li>Search the company's USDOT or MC number on FMCSA SAFER and confirm authority is <strong>active</strong>.</li>
+          <li>Confirm whether it is a broker or a carrier, and ask which carrier will actually move the car.</li>
+          <li>Ask for the carrier's certificate of insurance and check the cargo limit against your car's value.</li>
+          <li>Never release your car to a company or driver you cannot verify.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="section graphite">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">From the founder</span>
+        <h2>Why we started Impeccable Freight</h2>
+        <p class="lead"><span class="ph">{founder.note}</span></p>
+        <p>{founder.name}, {founder.title}</p>
+      </div>
+      <div>
+        <span class="eyebrow">Clients</span>
+        <p class="small"><span class="ph">{proof.reviewsSummary}</span></p>
+        {proof.testimonials.slice(0, 2).map((t) => (<figure class="card" style="margin:0 0 1rem"><blockquote style="margin:0 0 .75rem"><span class="ph">{t.quote}</span></blockquote><figcaption class="small muted"><P v={t.name} /> · <P v={t.role} /></figcaption></figure>))}
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

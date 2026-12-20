@@ -1,0 +1,65 @@
+---
+import { sitePath } from '../urls';
+import P from './P.astro';
+import { site, contact, credentials } from '../config';
+import { services } from '../data/nav';
+import { routes } from '../data/routes';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="ft-grid">
+      <div>
+        <a href={sitePath('/')} class="ft-wm"><span>IMPECCABLE</span><small>FREIGHT</small></a>
+        <p class="muted small" style="margin-top:1rem;max-width:22rem">{site.tagline} Enclosed transport for exotic, luxury and collector cars, arranged with vetted enclosed carriers.</p>
+        <p class="small"><a href={`tel:${contact.phoneHref}`}>{contact.phone}</a><br /><P v={contact.email} /></p>
+        <p class="small muted">{contact.serviceAreaNote}</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>{services.map((s) => <li><a href={sitePath(`/services/${s.slug}/`)}>{s.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h4>Chicago routes</h4>
+        <ul>
+          <li><a href={sitePath('/locations/chicago-exotic-car-transport/')}>Chicago exotic car transport</a></li>
+          {routes.map((r) => <li><a href={sitePath(`/routes/${r.slug}/`)}>Chicago → {r.dest}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href={sitePath('/how-it-works/')}>How it works</a></li>
+          <li><a href={sitePath('/why-impeccable/')}>Why Impeccable</a></li>
+          <li><a href={sitePath('/pricing/')}>Pricing</a></li>
+          <li><a href={sitePath('/dealers/')}>Dealers</a></li>
+          <li><a href={sitePath('/faq/')}>FAQ</a></li>
+          <li><a href={sitePath('/about/')}>About</a></li>
+          <li><a href={sitePath('/contact/')}>Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-legal">
+      <p class="small">
+        <span class="mono">MC</span> <P v={credentials.brokerMC} /> · <span class="mono">USDOT</span> <P v={credentials.brokerUSDOT} /> · <span class="mono">Bond</span> <P v={credentials.bond} />
+      </p>
+      <p class="small muted">See our <a href={sitePath('/legal/broker-disclosure/')}>broker disclosure</a> for credentials and carrier selection standards.</p>
+      <p class="small muted">© {year} <P v={site.legalName} /> · <a href={sitePath('/legal/privacy/')}>Privacy</a> · <a href={sitePath('/legal/terms/')}>Terms</a> · <a href={sitePath('/legal/broker-disclosure/')}>Broker disclosure</a> · <a href={sitePath('/sitemap.xml')}>Sitemap</a></p>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: #0a0b0d; border-top: 1px solid var(--smoke-dark); padding: 4.5rem 0 7rem; color: var(--steel-light); }
+  .ft-grid { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .ft-grid h4 { color: var(--porcelain); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1rem; }
+  .ft-grid ul { list-style: none; padding: 0; margin: 0; }
+  .ft-grid li { margin-bottom: .45rem; }
+  .ft-grid a, .ft-legal a { color: var(--steel-light); text-decoration: none; font-size: .9rem; }
+  .ft-grid a:hover, .ft-legal a:hover { color: var(--gold); }
+  .ft-wm { text-decoration: none; color: var(--porcelain); display: inline-flex; flex-direction: column; }
+  .ft-wm span { font: 600 1.4rem/1 var(--serif); letter-spacing: .2em; }
+  .ft-wm small { font: 600 .58rem/1 var(--sans); letter-spacing: .58em; color: var(--gold); margin-top: .35rem; }
+  .ft-legal { border-top: 1px solid var(--smoke-dark); margin-top: 3rem; padding-top: 1.5rem; }
+  .mono { font-family: var(--mono); font-size: .75rem; color: var(--steel); }
+  @media (min-width: 900px) { .site-footer { padding-bottom: 4rem; } }
+</style>

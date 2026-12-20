@@ -1,0 +1,331 @@
+---
+import { sitePath } from '../urls';
+import Base from '../layouts/Base.astro';
+import P from '../components/P.astro';
+import { contact, terms, leads, pricing, legal } from '../config';
+
+const year = new Date().getFullYear();
+const years = Array.from({ length: year + 2 - 1900 }, (_, i) => year + 1 - i);
+const topMakes = ['Ferrari', 'Lamborghini', 'McLaren', 'Porsche', 'Rolls-Royce', 'Bentley', 'Aston Martin', 'Bugatti', 'Pagani', 'Koenigsegg', 'Mercedes-AMG', 'Maserati', 'Lotus', 'Maybach'];
+const otherMakes = ['Acura', 'Alfa Romeo', 'Audi', 'BMW', 'Cadillac', 'Chevrolet', 'Dodge', 'Ford', 'Genesis', 'Jaguar', 'Land Rover', 'Lexus', 'Lincoln', 'Lucid', 'Mercedes-Benz', 'Nissan', 'Rivian', 'Shelby', 'Tesla', 'Toyota'];
+const cfg = {
+  formAction: leads.formAction,
+  nextPath: sitePath(leads.nextPath),
+  responseTime: terms.quoteResponseTime,
+  phone: contact.phone,
+  phoneHref: contact.phoneHref,
+};
+const formPending = leads.formAction.includes('[');
+---
+<Base title="Get Your All-In Price" description="Request a firm, all-in quote for enclosed exotic, luxury or collector car transport. Four short steps; contact details last." crumbs={[{ href: '/quote/', label: 'Quote' }]} hideSticky>
+  <section class="page-hero camo-dark quote-hero">
+    <div class="container">
+      <span class="eyebrow">Your quote</span>
+      <h1>Get your all-in price</h1>
+      <p class="lead">About 90 seconds. {pricing.showRanges ? 'Typical ranges are' : 'What affects your price is'} on our <a href={sitePath('/pricing/')} class="link-arrow">pricing page</a>; your firm, all-in quote follows this form, <P v={terms.quoteResponseTime} />.</p>
+    </div>
+  </section>
+
+  <section class="section tight light quote-wrap">
+    <div class="container quote-grid">
+      <div class="quote-main">
+        {formPending && (
+          <p class="notice">This preview saves your request in your browser only. For a quote, call <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>.</p>
+        )}
+        <form id="quote-form" class="card qf card-camo" method="POST" action={leads.formAction} novalidate data-cfg={JSON.stringify(cfg)}>
+          <input type="hidden" name="_subject" value="New message from Impeccable Freight site" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="site" value="Impeccable Freight" />
+          <input type="hidden" name="_next" value={cfg.nextPath} />
+          <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+
+          <ol class="progress" aria-label="Quote progress">
+            {['Route', 'Vehicle', 'Transport', 'Contact'].map((l, i) => <li data-step-ind={i + 1}><span>{i + 1}</span>{l}</li>)}
+          </ol>
+          <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
+          <p class="step-count small muted" aria-live="polite">Step <span id="step-num">1</span> of 4</p>
+
+          <!-- STEP 1 -->
+          <fieldset class="step" data-step="1">
+            <legend><h2>Where is it going?</h2></legend>
+            <div class="row2">
+              <div class="field"><label for="pickup_zip">Pickup ZIP *</label><input id="pickup_zip" name="pickup_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 60148" data-rule="zip" /><p class="err"></p></div>
+              <div class="field"><label for="delivery_zip">Delivery ZIP *</label><input id="delivery_zip" name="delivery_zip" inputmode="numeric" maxlength="5" placeholder="Destination ZIP" data-rule="zip" /><p class="err"></p></div>
+            </div>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset class="step" data-step="2" hidden>
+            <legend><h2>Your vehicle</h2></legend>
+            <div class="row3">
+              <div class="field"><label for="car_year">Year *</label>
+                <select id="car_year" name="car_year" data-rule="required"><option value="">Select</option>{years.map((y) => <option value={y}>{y}</option>)}</select><p class="err"></p></div>
+              <div class="field"><label for="car_make">Make *</label>
+                <select id="car_make" name="car_make" data-rule="required"><option value="">Select</option><optgroup label="Exotic & luxury">{topMakes.map((m) => <option value={m}>{m}</option>)}</optgroup><optgroup label="Other">{otherMakes.map((m) => <option value={m}>{m}</option>)}<option value="Other">Other (type it)</option></optgroup></select><p class="err"></p></div>
+              <div class="field"><label for="car_model">Model *</label><input id="car_model" name="car_model" placeholder="e.g. 296 GTB" data-rule="required" /><p class="err"></p></div>
+            </div>
+            <div class="field make-other" hidden><label for="make_other">Make (other) *</label><input id="make_other" placeholder="Type the make" /><p class="err"></p></div>
+          </fieldset>
+
+          <!-- STEP 3 -->
+          <fieldset class="step" data-step="3" hidden>
+            <legend><h2>Transport type</h2></legend>
+            <div class="field"><div class="type-cards" data-rule="radio" data-name="transport_type">
+              <label class="tcard"><input type="radio" name="transport_type" value="Enclosed" /><strong>Enclosed</strong><span>Inside an enclosed trailer. Recommended for exotic, luxury and collector cars.</span></label>
+              <label class="tcard"><input type="radio" name="transport_type" value="Open" /><strong>Open</strong><span>An open trailer. Typically a lower cost, with more exposure to weather.</span></label>
+            </div><p class="err"></p></div>
+          </fieldset>
+
+          <!-- STEP 4 -->
+          <fieldset class="step" data-step="4" hidden>
+            <legend><h2>Where should we send your price?</h2></legend>
+            <div class="row2">
+              <div class="field"><label for="name">Name *</label><input id="name" name="name" autocomplete="name" data-rule="required" /><p class="err"></p></div>
+              <div class="field"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" data-rule="email" /><p class="err"></p></div>
+              <div class="field"><label for="phone">Mobile *</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 555-5555" data-rule="phone" /><p class="err"></p></div>
+            </div>
+            <div class="field"><label for="message">Notes (optional)</label><textarea id="message" name="message" rows="3" placeholder="Pickup window, access notes, or anything else we should know"></textarea></div>
+            <p class="small muted consent-text">By submitting, you agree that Impeccable Freight may contact you by phone, text or email about this quote. Message and data rates may apply. Reply STOP to opt out of texts. See our <a href={sitePath('/legal/privacy/')}>Privacy Policy</a> and <a href={sitePath('/legal/terms/')}>Terms</a>. <span class="ph">{legal.tcpaConsent}</span></p>
+          </fieldset>
+
+          <div class="nav-row">
+            <button type="button" class="btn btn-outline" id="back" hidden>← Back</button>
+            <button type="button" class="btn btn-gold" id="next">Continue →</button>
+            <button type="submit" class="btn btn-gold" id="submit" hidden>Get my all-in price</button>
+          </div>
+          <p class="err form-err" role="alert"></p>
+        </form>
+      </div>
+
+      <aside class="summary" aria-label="Your shipment summary">
+        <details open class="sum-box card card-camo">
+          <summary><span class="eyebrow" style="margin:0">Your shipment</span><span class="sum-toggle small muted">Show</span></summary>
+          <dl id="sum">
+            <div><dt>Route</dt><dd data-sum="route">-</dd></div>
+            <div><dt>Vehicle</dt><dd data-sum="vehicle">-</dd></div>
+            <div><dt>Transport</dt><dd data-sum="transport">-</dd></div>
+            <div><dt>Contact</dt><dd data-sum="contact">-</dd></div>
+          </dl>
+          <p class="small sum-note">{pricing.note}</p>
+          <ul class="sum-trust small">
+            <li>No obligation</li><li>Carrier, USDOT &amp; insurance certificate sent before pickup</li><li>Your details are never sold</li>
+          </ul>
+        </details>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  /**
+   * Quote form controller (vanilla TS, no dependencies).
+   * Multi-step UX; the form itself is a standard FormSubmit POST
+   * (method=POST, exact field names, hidden _subject/_template/site/_next/_honey).
+   *
+   * TODO(leads): replace leads.formAction in src/config.ts with the
+   * FormSubmit random-string URL after the site owner completes activation.
+   * Until then, do not POST to FormSubmit; fall back to a local thank-you
+   * redirect (optional localStorage copy under "impeccable_leads").
+   * Never put an email address in the form action.
+   */
+  type Cfg = { formAction: string; nextPath: string; responseTime: string; phone: string; phoneHref: string };
+  const form = document.getElementById('quote-form') as HTMLFormElement;
+  const cfg: Cfg = JSON.parse(form.dataset.cfg || '{}');
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>('.step')];
+  const back = document.getElementById('back') as HTMLButtonElement;
+  const next = document.getElementById('next') as HTMLButtonElement;
+  const submitBtn = document.getElementById('submit') as HTMLButtonElement;
+  const STEPS = 4;
+  let step = 1;
+
+  const nextInput = form.querySelector<HTMLInputElement>('input[name="_next"]')!;
+  if (cfg.nextPath) nextInput.value = new URL(cfg.nextPath, location.origin).href;
+
+  const makeSel = document.getElementById('car_make') as HTMLSelectElement;
+  const makeOtherWrap = form.querySelector<HTMLElement>('.make-other')!;
+  const makeOther = document.getElementById('make_other') as HTMLInputElement;
+  makeSel.addEventListener('change', () => {
+    const on = makeSel.value === 'Other';
+    makeOtherWrap.hidden = !on;
+    if (on) makeOther.setAttribute('data-rule', 'required');
+    else { makeOther.removeAttribute('data-rule'); makeOther.removeAttribute('aria-invalid'); setErr(makeOther, ''); }
+  });
+
+  // ---------- validation ----------
+  const msgs: Record<string, string> = {
+    zip: 'Enter a 5-digit ZIP code.', required: 'This field is required.', radio: 'Please choose an option.',
+    email: 'Enter a valid email address.', phone: 'Enter a 10-digit US mobile number.',
+  };
+  function setErr(el: HTMLElement, msg: string) {
+    const field = el.closest('.field'); const err = field?.querySelector('.err');
+    if (err) err.textContent = msg;
+    if (el.matches('input,select,textarea')) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (el.matches('[data-rule=radio]')) el.classList.toggle('invalid', !!msg);
+  }
+  function check(el: HTMLElement): boolean {
+    if (el.closest('[hidden]')) return true;
+    const rule = el.dataset.rule!; let ok = true;
+    const v = (el as HTMLInputElement).value?.trim?.() ?? '';
+    if (rule === 'zip') ok = /^\d{5}$/.test(v);
+    else if (rule === 'required') ok = v.length > 0;
+    else if (rule === 'email') ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    else if (rule === 'phone') ok = v.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '').length === 10;
+    else if (rule === 'radio') ok = !!el.querySelector('input:checked');
+    setErr(el, ok ? '' : msgs[rule]);
+    return ok;
+  }
+  function validateStep(n: number) {
+    const els = [...steps[n - 1].querySelectorAll<HTMLElement>('[data-rule]')];
+    const bad = els.filter((el) => !check(el));
+    if (bad.length) { const f = bad[0].matches('[data-rule=radio]') ? bad[0].querySelector('input') : bad[0]; (f as HTMLElement)?.focus(); }
+    return bad.length === 0;
+  }
+  form.addEventListener('input', (e) => { const t = e.target as HTMLElement; const r = t.closest('[data-rule]') as HTMLElement | null; if (r && (r.getAttribute('aria-invalid') === 'true' || r.classList.contains('invalid'))) check(r); updateSummary(); });
+  form.addEventListener('change', (e) => { const t = e.target as HTMLElement; const r = t.closest('[data-rule]') as HTMLElement | null; if (r && (r.getAttribute('aria-invalid') === 'true' || r.classList.contains('invalid'))) check(r); updateSummary(); });
+
+  // ---------- navigation ----------
+  function show(n: number) {
+    step = n;
+    steps.forEach((s, i) => (s.hidden = i !== n - 1));
+    back.hidden = n === 1; next.hidden = n === STEPS; submitBtn.hidden = n !== STEPS;
+    document.getElementById('step-num')!.textContent = String(n);
+    form.querySelectorAll<HTMLElement>('[data-step-ind]').forEach((li) => {
+      const k = Number(li.dataset.stepInd); li.classList.toggle('done', k < n); li.classList.toggle('active', k === n);
+      if (k === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    (form.querySelector('.bar-fill') as HTMLElement).style.width = `${(n / STEPS) * 100}%`;
+    (form.querySelector('.form-err') as HTMLElement).textContent = '';
+    const h = steps[n - 1].querySelector('h2') as HTMLElement; h.setAttribute('tabindex', '-1');
+    if (document.activeElement !== document.body) h.focus({ preventScroll: true });
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  next.addEventListener('click', () => { if (validateStep(step)) show(step + 1); });
+  back.addEventListener('click', () => show(step - 1));
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.target as HTMLElement).tagName === 'INPUT' && step < STEPS) { e.preventDefault(); next.click(); }
+  });
+
+  // ---------- data + summary ----------
+  const val = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | RadioNodeList | null)?.value?.trim() ?? '';
+  function makeValue() {
+    return val('car_make') === 'Other' ? makeOther.value.trim() : val('car_make');
+  }
+  function collect() {
+    return {
+      pickup_zip: val('pickup_zip'), delivery_zip: val('delivery_zip'),
+      car_year: val('car_year'), car_make: makeValue(), car_model: val('car_model'),
+      transport_type: val('transport_type'),
+      name: val('name'), email: val('email'), phone: val('phone'), message: val('message'),
+    };
+  }
+  function summaryRows(d: ReturnType<typeof collect>) {
+    const veh = [d.car_year, d.car_make, d.car_model].filter(Boolean).join(' ');
+    return {
+      route: d.pickup_zip || d.delivery_zip ? `${d.pickup_zip || '…'} → ${d.delivery_zip || '…'}` : '-',
+      vehicle: veh || '-',
+      transport: d.transport_type || '-',
+      contact: d.name || d.email || d.phone ? [d.name, d.email, d.phone].filter(Boolean).join('<br>') : '-',
+    } as Record<string, string>;
+  }
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!).replace(/&lt;br&gt;/g, '<br>');
+  function updateSummary() {
+    const rows = summaryRows(collect());
+    document.querySelectorAll<HTMLElement>('[data-sum]').forEach((dd) => { dd.innerHTML = esc(rows[dd.dataset.sum!] ?? '-'); });
+  }
+
+  // ---------- prefill from URL (QuickQuote still uses from/to query params) ----------
+  const qs = new URLSearchParams(location.search);
+  const from = qs.get('pickup_zip') || qs.get('from');
+  const to = qs.get('delivery_zip') || qs.get('to');
+  if (from && /^\d{5}$/.test(from)) (document.getElementById('pickup_zip') as HTMLInputElement).value = from;
+  if (to && /^\d{5}$/.test(to)) (document.getElementById('delivery_zip') as HTMLInputElement).value = to;
+  const typeMap: Record<string, string> = { enclosed: 'Enclosed', open: 'Open', single: 'Enclosed', shared: 'Enclosed' };
+  const t = (qs.get('type') || '').toLowerCase();
+  if (t && typeMap[t]) (form.querySelector(`input[name=transport_type][value="${typeMap[t]}"]`) as HTMLInputElement).checked = true;
+  if (from && to && /^\d{5}$/.test(from) && /^\d{5}$/.test(to)) show(2); else show(1);
+  updateSummary();
+
+  // ---------- submit: native FormSubmit POST once the random string is set ----------
+  function formSubmitReady(action: string) {
+    const a = action.trim();
+    return a.startsWith('https://formsubmit.co/') && !a.includes('[') && !a.includes('@');
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    for (let n = 1; n <= STEPS; n++) {
+      if (!validateStep(n)) { show(n); validateStep(n); (form.querySelector('.form-err') as HTMLElement).textContent = 'Please complete the highlighted fields.'; return; }
+    }
+    const honey = form.querySelector<HTMLInputElement>('input[name="_honey"]');
+    if (honey?.value) return; // honeypot: silently drop bots
+    if (makeSel.value === 'Other' && makeOther.value.trim()) {
+      // Keep the posted car_make value as the typed make, not "Other".
+      const opt = document.createElement('option');
+      opt.value = makeOther.value.trim(); opt.textContent = opt.value; opt.selected = true;
+      makeSel.appendChild(opt);
+    }
+
+    const action = form.getAttribute('action') || cfg.formAction || '';
+    if (!formSubmitReady(action)) {
+      // TODO(leads): fallback only. Do not POST to the placeholder FormSubmit URL.
+      const lead = { submittedAt: new Date().toISOString(), ...collect() };
+      try {
+        const store = JSON.parse(localStorage.getItem('impeccable_leads') || '[]'); store.push(lead);
+        localStorage.setItem('impeccable_leads', JSON.stringify(store));
+      } catch { /* private mode */ }
+      console.log('[Impeccable Freight] Quote lead (preview: FormSubmit not activated, stored locally, not sent):', lead);
+      location.href = nextInput.value || cfg.nextPath;
+      return;
+    }
+    submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+    form.submit(); // native POST; does not re-fire this handler
+  });
+</script>
+
+<style>
+  .quote-hero { padding-bottom: 3rem; }
+  .quote-hero .link-arrow { font-size: inherit; }
+  .quote-grid { display: grid; gap: 2rem; align-items: start; }
+  @media (min-width: 1000px) { .quote-grid { grid-template-columns: 1fr 360px; } .summary { position: sticky; top: calc(var(--header-h) + 1.5rem); } }
+  @media (max-width: 999px) { .summary { order: -1; } }
+  .qf { padding: clamp(1.25rem, 3vw, 2.5rem); scroll-margin-top: calc(var(--header-h) + 1rem); position: relative; }
+  .qf fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .qf legend { padding: 0; margin-bottom: 1.25rem; }
+  .qf legend h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0; outline: none; }
+  .progress { list-style: none; display: flex; justify-content: space-between; gap: .5rem; padding: 0; margin: .5rem 0 .75rem; font-size: .78rem; color: #6b6f76; }
+  .progress li { display: flex; align-items: center; gap: .4rem; }
+  .progress li span { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #cfc9bd; display: inline-grid; place-items: center; font-size: .72rem; }
+  .progress li.active { color: var(--ink); font-weight: 600; }
+  .progress li.active span { border-color: var(--brass); background: var(--gold); color: var(--obsidian); }
+  .progress li.done span { background: var(--obsidian); color: var(--gold); border-color: var(--obsidian); }
+  @media (max-width: 560px) { .progress li { font-size: 0; gap: 0; } .progress li span { font-size: .72rem; } }
+  .bar { height: 2px; background: var(--smoke-light); margin-bottom: .5rem; }
+  .bar-fill { height: 100%; background: var(--gold); width: 25%; transition: width .3s; }
+  .step-count { margin-bottom: 1.5rem; }
+  .row2 { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .row3 { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+  .type-cards { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .tcard { display: grid; gap: .35rem; border: 1px solid #d6d0c4; background: #fff; padding: 1.1rem; border-radius: var(--radius); cursor: pointer; position: relative; }
+  .tcard input { position: absolute; opacity: 0; }
+  .tcard span { font-size: .88rem; color: #5b5f66; }
+  .tcard:has(input:checked) { border-color: var(--brass); box-shadow: inset 0 0 0 1px var(--brass); background: rgba(200,169,106,.10); }
+  .tcard:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .type-cards.invalid .tcard { border-color: var(--danger); }
+  .hp { position: absolute; left: -9999px; }
+  .consent-text { margin-top: .5rem; }
+  .nav-row { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.75rem; border-top: 1px solid var(--smoke-light); padding-top: 1.25rem; }
+  .nav-row #next, .nav-row #submit { margin-left: auto; }
+  .nav-row #next[hidden], .nav-row #submit[hidden], .nav-row #back[hidden] { display: none !important; }
+  @media (max-width: 560px) { .nav-row { position: sticky; bottom: 0; background: #fff; margin-inline: -1.25rem; padding: .9rem 1.25rem calc(.9rem + env(safe-area-inset-bottom)); z-index: 5; } .nav-row .btn { flex: 1; } }
+  .form-err { margin-top: .75rem; }
+  .sum-box summary { list-style: none; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+  .sum-box summary::-webkit-details-marker { display: none; }
+  .sum-toggle { display: none; }
+  @media (max-width: 999px) { .sum-toggle { display: inline; } .sum-box[open] .sum-toggle { visibility: hidden; } }
+  #sum { margin: 1rem 0 0; }
+  #sum div { display: grid; grid-template-columns: 96px 1fr; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--smoke-light); font-size: .9rem; }
+  #sum dt { color: #6b6f76; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; padding-top: .1rem; }
+  #sum dd { margin: 0; word-break: break-word; }
+  .sum-note { margin: 1rem 0 .5rem; font-weight: 600; }
+  .sum-trust { list-style: none; padding: 0; margin: 0; color: #5b5f66; }
+  .sum-trust li::before { content: '✓ '; color: var(--brass); }
+</style>

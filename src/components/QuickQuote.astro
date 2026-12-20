@@ -1,0 +1,49 @@
+---
+import { sitePath } from '../urls';
+// Step 1 of the quote, embedded on Home and landing pages. Submits (GET) to /quote with prefilled ZIPs.
+interface Props { from?: string; to?: string; type?: string; title?: string }
+const { from = '', to = '', type = '', title = 'Get your all-in price' } = Astro.props;
+---
+<form class="qq card-camo" action={sitePath('/quote/')} method="get" novalidate>
+  <div class="qq-head">
+    <span class="eyebrow">Step 1 of 4</span>
+    <h2 class="qq-title">{title}</h2>
+  </div>
+  <div class="qq-row">
+    <div class="field">
+      <label for="qq-from">Pickup ZIP</label>
+      <input id="qq-from" name="from" inputmode="numeric" autocomplete="postal-code" pattern="\d{5}" maxlength="5" placeholder="e.g. 60148" value={from} required />
+    </div>
+    <div class="field">
+      <label for="qq-to">Delivery ZIP</label>
+      <input id="qq-to" name="to" inputmode="numeric" pattern="\d{5}" maxlength="5" placeholder="Destination ZIP" value={to} required />
+    </div>
+  </div>
+  {type && <input type="hidden" name="type" value={type} />}
+  <p class="err qq-err" role="alert"></p>
+  <button class="btn btn-gold qq-btn" type="submit">Continue →</button>
+  <p class="small muted qq-note">No obligation. Contact details are asked only at the last step.</p>
+</form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.qq').forEach((f) => {
+    f.addEventListener('submit', (e) => {
+      const bad = [...f.querySelectorAll<HTMLInputElement>('input[name=from],input[name=to]')].filter((i) => !/^\d{5}$/.test(i.value.trim()));
+      f.querySelectorAll('input').forEach((i) => i.removeAttribute('aria-invalid'));
+      if (bad.length) {
+        e.preventDefault();
+        bad.forEach((i) => i.setAttribute('aria-invalid', 'true'));
+        (f.querySelector('.qq-err') as HTMLElement).textContent = 'Please enter 5-digit pickup and delivery ZIP codes.';
+        bad[0].focus();
+      }
+    });
+  });
+</script>
+<style>
+  .qq { background: rgba(26,28,32,.92); border: 1px solid var(--smoke-dark); border-top: 2px solid var(--gold); border-radius: var(--radius); padding: 1.75rem; backdrop-filter: blur(6px); }
+  .qq-title { font-size: 1.8rem; margin-bottom: 1.25rem; }
+  .qq-row { display: grid; gap: 0 1rem; grid-template-columns: 1fr 1fr; }
+  @media (max-width: 480px) { .qq-row { grid-template-columns: 1fr; } }
+  .qq-btn { width: 100%; margin-top: .25rem; }
+  .qq-note { margin: .9rem 0 0; }
+  .qq .eyebrow { margin-bottom: .5rem; }
+</style>

@@ -1,0 +1,65 @@
+---
+import { sitePath } from '../urls';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PriceTable from '../components/PriceTable.astro';
+import PriceFactors from '../components/PriceFactors.astro';
+import P from '../components/P.astro';
+import { pricing, terms } from '../config';
+const crumbs = [{ href: '/pricing/', label: 'Pricing' }];
+---
+<Base title="Pricing" description={pricing.showRanges ? "Seasonal price ranges for enclosed exotic car transport from Chicago, plus what affects your price. Your firm, all-in quote follows the form." : "What affects the price of enclosed exotic car transport from Chicago. Your firm, all-in quote follows the form."} crumbs={crumbs}>
+  <PageHero eyebrow="Pricing" title={pricing.showRanges ? "Seasonal ranges first. A firm, all-in quote next." : "Your firm, all-in quote, and what affects your price."} lead={pricing.note} crumbs={crumbs}>
+    <div class="btn-row" style="margin-top:2rem"><a class="btn btn-gold" href={sitePath('/quote/')}>Get my firm quote</a></div>
+  </PageHero>
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container">
+      {pricing.showRanges && (<div class="notice"><strong>PLACEHOLDER:</strong> every range below is a placeholder (<span class="ph">[$X–$Y]</span>). Real figures will be published only from actual booking data.</div>)}
+      <span class="eyebrow">By route and season</span>
+      <h2>{pricing.showRanges ? "Typical enclosed ranges from Chicago" : "Firm, all-in quotes from Chicago"}</h2>
+      <div class="seasons">
+        {pricing.seasons.map((s) => (<div class="season card card-camo"><strong>{s.label}</strong><span>{s.when}</span></div>))}
+      </div>
+      <PriceTable />
+    </div>
+  </section>
+  <section class="section dark camo-dark">
+    <div class="container">
+      <span class="eyebrow">Explained</span>
+      <h2>What affects your price</h2>
+      <PriceFactors heading={false} />
+    </div>
+  </section>
+  <section class="section graphite">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Included in every quote</span>
+        <h2>What "all-in" means</h2>
+        <ul class="checklist">
+          <li>Enclosed transport, door to door where a trailer can safely reach</li>
+          <li>Carrier cargo insurance, verified and matched to declared value</li>
+          <li>Photo inspection at pickup and delivery</li>
+          <li>One point of contact throughout</li>
+          <li>No hidden fees: the firm quote is the price you pay for the booked service</li>
+        </ul>
+      </div>
+      <div>
+        <span class="eyebrow">Optional add-ons</span>
+        {pricing.showRanges ? (
+          <div class="table-wrap"><table><tbody>
+            {pricing.addOns.map((a) => <tr><th scope="row">{a.name}</th><td><span class="ph">{a.price}</span></td></tr>)}
+          </tbody></table></div>
+        ) : (<p>{pricing.fallback}</p>)}
+        <p class="small muted" style="margin-top:1.5rem">Payment: <P v={terms.depositPolicy} /><br />Quote validity: <P v={terms.quoteValidity} /><br />Accepted payment: <P v={terms.paymentMethods} /><br />Cancellation: <P v={terms.cancellationPolicy} /></p>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Get your firm, all-in price." text={pricing.showRanges ? "Ranges are a guide. Your quote reflects your car, your dates and the season." : "Your quote reflects your car, your dates and the season."} />
+</Base>
+<style>
+  .seasons { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 1.5rem 0 2rem; }
+  .season { display: grid; gap: .25rem; }
+  .season span { font-size: .9rem; color: #5b5f66; }
+</style>

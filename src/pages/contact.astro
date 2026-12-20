@@ -1,0 +1,61 @@
+---
+import { sitePath } from '../urls';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import P from '../components/P.astro';
+import { contact, ops } from '../config';
+const crumbs = [{ href: '/contact/', label: 'Contact' }];
+---
+<Base title="Contact" description={`Contact Impeccable Freight: call ${contact.phone} or send a message. Enclosed exotic, luxury and collector car transport.`} crumbs={crumbs}>
+  <PageHero eyebrow="Contact" title="Talk to a specialist" lead="For a price, the quote form is fastest. For anything else, call or send a message." crumbs={crumbs} />
+  <section class="section light">
+    <div class="container split" style="align-items:start">
+      <div>
+        <div class="card card-camo contact-card">
+          <span class="eyebrow">Call or text</span>
+          <a class="big" href={`tel:${contact.phoneHref}`}>{contact.phone}</a>
+          <span class="eyebrow" style="margin-top:1.5rem">Email</span>
+          <p><P v={contact.email} /></p>
+          <span class="eyebrow" style="margin-top:1.5rem">Hours</span>
+          <p><P v={contact.hours} /></p>
+          <span class="eyebrow" style="margin-top:1.5rem">Service area</span>
+          <p>{contact.serviceAreaNote}</p>
+          <a class="btn btn-gold" href={sitePath('/quote/')} style="margin-top:1rem">Get my all-in price</a>
+        </div>
+      </div>
+      <form id="contact-form" class="card card-camo" novalidate>
+        <h2 style="font-size:2rem">Send a message</h2>
+        <div class="field"><label for="c-name">Name *</label><input id="c-name" name="name" autocomplete="name" required /></div>
+        <div class="field"><label for="c-email">Email *</label><input id="c-email" type="email" name="email" autocomplete="email" required /></div>
+        <div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" autocomplete="tel" /></div>
+        <div class="field"><label for="c-msg">Message *</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
+        <p class="err" role="alert"></p>
+        <button class="btn btn-gold" type="submit" style="width:100%">Send message</button>
+        <p class="small muted ok" hidden style="margin-top:1rem">Thank you. We will reply shortly. <span class="ph">{ops.previewContactNotice}</span></p>
+      </form>
+    </div>
+  </section>
+</Base>
+<script>
+  // TODO(leads): contact messages need the same destination decision as quote leads.
+  const f = document.getElementById('contact-form') as HTMLFormElement;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll<HTMLInputElement>('[required]')].filter((i) => !i.value.trim() || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value)));
+    f.querySelectorAll('[required]').forEach((i) => i.setAttribute('aria-invalid', 'false'));
+    bad.forEach((i) => i.setAttribute('aria-invalid', 'true'));
+    (f.querySelector('.err') as HTMLElement).textContent = bad.length ? 'Please complete the required fields.' : '';
+    if (bad.length) { bad[0].focus(); return; }
+    const msg = { submittedAt: new Date().toISOString(), ...Object.fromEntries(new FormData(f)) };
+    const store = JSON.parse(localStorage.getItem('impeccable_messages') || '[]'); store.push(msg);
+    localStorage.setItem('impeccable_messages', JSON.stringify(store));
+    console.log('[Impeccable Freight] Contact message (preview: stored locally):', msg);
+    f.querySelectorAll('input,textarea,button').forEach((el) => ((el as HTMLInputElement).disabled = true));
+    (f.querySelector('.ok') as HTMLElement).hidden = false;
+  });
+</script>
+<style>
+  .contact-card .big { font: 500 2.4rem/1.1 var(--serif); text-decoration: none; display: block; margin-bottom: .5rem; }
+  .contact-card .eyebrow { margin-bottom: .3rem; }
+  .light .page-hero { color: var(--porcelain); }
+</style>

@@ -1,0 +1,22 @@
+---
+import { sitePath } from '../urls';
+import P from './P.astro';
+import { contact } from '../config';
+interface Props { title?: string; text?: string }
+const { title = 'Ready when your car is.', text = 'Tell us where it is going. We will confirm carrier, timing and an all-in price.' } = Astro.props;
+---
+<section class="section cta-band camo-dark">
+  <div class="container center">
+    <span class="eyebrow">Impeccable Freight</span>
+    <h2>{title}</h2>
+    <p class="lead">{text}</p>
+    <div class="btn-row" style="justify-content:center;margin-top:2rem">
+      <a class="btn btn-gold" href={sitePath('/quote/')}>Get my all-in price</a>
+      <a class="btn btn-outline" href={sitePath('/contact/')}>Talk to a specialist</a>
+    </div>
+    <p class="small muted" style="margin-top:1.5rem">Or call <P v={contact.phone} href={contact.phoneHref ? `tel:${contact.phoneHref}` : undefined} /></p>
+  </div>
+</section>
+<style>
+  .cta-band { background: radial-gradient(60% 120% at 50% 100%, rgba(200,169,106,.12), transparent 60%), var(--obsidian); border-top: 1px solid var(--smoke-dark); }
+</style>

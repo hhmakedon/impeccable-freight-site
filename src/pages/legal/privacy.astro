@@ -1,0 +1,20 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import P from '../../components/P.astro';
+import { site, contact, legal } from '../../config';
+---
+<Legal title="Privacy Policy" slug="privacy" description="How Impeccable Freight collects, uses and protects your information.">
+  <h2>Information we collect</h2>
+  <p>When you request a quote or contact us, we collect the details you provide: name, email, phone, pickup and delivery locations, vehicle information, timing preferences, notes and any photos you choose to share. We also collect basic technical data (such as browser type and pages visited) through <span class="ph">{legal.analyticsTool}</span>.</p>
+  <h2>How we use it</h2>
+  <ul><li>To prepare your quote and arrange your shipment</li><li>To share necessary shipment details with the assigned carrier</li><li>To contact you about your request by your preferred channel</li><li>To send occasional updates, only if you opt in</li></ul>
+  <h2>Sharing</h2>
+  <p>We do not sell your personal information. We share it only with carriers and service providers needed to complete your shipment, or when required by law. <span class="ph">{legal.serviceProviders}</span></p>
+  <h2>Text messages</h2>
+  <p>If you agree to receive texts, message and data rates may apply. Reply STOP to opt out at any time. <span class="ph">{legal.smsLanguage}</span></p>
+  <h2>Retention and security</h2>
+  <p><span class="ph">{legal.retention}</span></p>
+  <h2>Your choices</h2>
+  <p>To access, correct or delete your information, contact us at <P v={contact.email} /> or <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>. <span class="ph">{legal.statePrivacy}</span></p>
+  <p class="small">{site.name} · <P v={site.legalName} /></p>
+</Legal>

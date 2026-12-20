@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import TransportPhoto from '../components/TransportPhoto.astro';
+import { contact, ops } from '../config';
+const crumbs = [{ href: '/dealers/', label: 'Dealers' }];
+const props = [
+  { icon: 'route', t: 'Recurring lanes', d: 'Set up your regular routes once; we keep carriers lined up.' },
+  { icon: 'bolt', t: 'Priority dispatch', d: 'Account customers are prioritized when timing is tight.' },
+  { icon: 'phone', t: 'Dedicated account contact', d: 'One person who knows your store, your units and your preferences.' },
+  { icon: 'doc', t: 'Invoicing', d: ops.dealerInvoicing },
+  { icon: 'gavel', t: 'Auction coordination', d: 'Lot numbers, releases and gate passes handled with the auction.' },
+  { icon: 'camera', t: 'Showroom-ready arrival', d: 'Enclosed transport with photo-documented condition at both ends.' },
+];
+---
+<Base title="Dealer & Auction Program" description="Enclosed transport accounts for exotic and luxury dealers, brokers and auction buyers. Recurring lanes, priority dispatch and one dedicated contact." crumbs={crumbs}>
+  <PageHero eyebrow="For the trade" title="An enclosed transport partner for high-line dealers" lead="Dealer trades, customer deliveries and auction pickups, handled by one accountable contact with vetted enclosed carriers." crumbs={crumbs} />
+  <section class="section dark camo-dark">
+    <div class="container grid g3">
+      {props.map((p) => (<div class="card card-camo"><Icon name={p.icon} /><h3>{p.t}</h3><p class="muted">{p.d.startsWith('[') ? <span class="ph">{p.d}</span> : p.d}</p></div>))}
+    </div>
+  </section>
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Open an account</span>
+        <h2>Tell us about your volume</h2>
+        <p>We will follow up to set up lanes, contacts and billing. Prefer to talk? Call <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>.</p>
+        <TransportPhoto photo="red-classic-loading" height="300px" />
+      </div>
+      <div>
+        <form id="dealer-form" class="card card-camo" novalidate>
+          <div class="field"><label for="d-company">Dealership / company *</label><input id="d-company" name="company" required /></div>
+          <div class="field"><label for="d-name">Your name *</label><input id="d-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="d-role">Role</label><input id="d-role" name="role" placeholder="e.g. Inventory manager" /></div>
+          <div class="field"><label for="d-email">Email *</label><input id="d-email" type="email" name="email" autocomplete="email" required /></div>
+          <div class="field"><label for="d-phone">Phone *</label><input id="d-phone" type="tel" name="phone" autocomplete="tel" required /></div>
+          <div class="field"><label for="d-volume">Vehicles per month *</label>
+            <select id="d-volume" name="volume" required><option value="">Select</option><option>1–5</option><option>6–15</option><option>16–40</option><option>40+</option></select></div>
+          <div class="field"><label for="d-lanes">Typical lanes</label><textarea id="d-lanes" name="lanes" rows="2" placeholder="e.g. Chicago ↔ Miami, Chicago ↔ Dallas"></textarea></div>
+          <div class="field"><label for="d-notes">Notes</label><textarea id="d-notes" name="notes" rows="2"></textarea></div>
+          <p class="err" role="alert"></p>
+          <button class="btn btn-gold" type="submit" style="width:100%">Request a dealer account</button>
+          <p class="small muted ok" hidden style="margin-top:1rem">Thank you. We will be in touch shortly. <span class="ph">{ops.previewDealerNotice}</span></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<script>
+  // TODO(leads): dealer form destination is still undecided (quote form uses leads.formAction in src/config.ts).
+  const f = document.getElementById('dealer-form') as HTMLFormElement;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = [...f.querySelectorAll<HTMLInputElement>('[required]')].filter((i) => !i.value.trim() || (i.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(i.value)));
+    f.querySelectorAll('[required]').forEach((i) => i.setAttribute('aria-invalid', 'false'));
+    bad.forEach((i) => i.setAttribute('aria-invalid', 'true'));
+    (f.querySelector('.err') as HTMLElement).textContent = bad.length ? 'Please complete the required fields.' : '';
+    if (bad.length) { bad[0].focus(); return; }
+    const lead = { type: 'dealer', submittedAt: new Date().toISOString(), ...Object.fromEntries(new FormData(f)) };
+    const store = JSON.parse(localStorage.getItem('impeccable_dealer_leads') || '[]'); store.push(lead);
+    localStorage.setItem('impeccable_dealer_leads', JSON.stringify(store));
+    console.log('[Impeccable Freight] Dealer lead (preview: stored locally):', lead);
+    f.querySelectorAll('input,select,textarea,button').forEach((el) => ((el as HTMLInputElement).disabled = true));
+    (f.querySelector('.ok') as HTMLElement).hidden = false;
+  });
+</script>

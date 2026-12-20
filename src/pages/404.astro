@@ -1,0 +1,20 @@
+---
+import { sitePath } from '../urls';
+import Base from '../layouts/Base.astro';
+import { contact } from '../config';
+---
+<Base title="Page not found" noindex>
+  <section class="page-hero camo-dark nf">
+    <div class="container center">
+      <span class="eyebrow">404</span>
+      <h1>This road doesn't go anywhere.</h1>
+      <p class="lead">The page you were looking for has moved or never existed.</p>
+      <div class="btn-row" style="justify-content:center;margin-top:2rem">
+        <a class="btn btn-gold" href={sitePath('/quote/')}>Get a quote</a>
+        <a class="btn btn-outline" href={sitePath('/')}>Back to home</a>
+      </div>
+      <p class="small muted" style="margin-top:2rem">Or call <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a></p>
+    </div>
+  </section>
+</Base>
+<style>.nf { min-height: 80vh; display: flex; align-items: center; }</style>

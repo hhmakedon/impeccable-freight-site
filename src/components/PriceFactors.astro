@@ -1,0 +1,17 @@
+---
+import { pricing } from '../config';
+interface Props { heading?: boolean }
+const { heading = true } = Astro.props;
+---
+<div class="factors">
+  {heading && <h3>What affects your price</h3>}
+  <dl>
+    {pricing.factors.map((f) => (<div><dt>{f.title}</dt><dd>{f.text}</dd></div>))}
+  </dl>
+</div>
+<style>
+  .factors dl { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 1rem 0 0; }
+  .factors dl > div { border-top: 1px solid var(--gold); padding-top: .9rem; }
+  .factors dt { font-weight: 600; margin-bottom: .3rem; }
+  .factors dd { margin: 0; opacity: .8; font-size: .95rem; }
+</style>

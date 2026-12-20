@@ -1,0 +1,87 @@
+---
+import { sitePath } from '../../urls';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TransportPhoto from '../../components/TransportPhoto.astro';
+import QuickQuote from '../../components/QuickQuote.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import PriceFactors from '../../components/PriceFactors.astro';
+import { routes } from '../../data/routes';
+import { site, pricing, ops, isPlaceholder } from '../../config';
+
+export function getStaticPaths() {
+  return routes.map((r) => ({ params: { slug: r.slug }, props: { r } }));
+}
+const { r } = Astro.props;
+const crumbs = [{ href: '/locations/chicago-exotic-car-transport/', label: 'Chicago' }, { href: `/routes/${r.slug}/`, label: `Chicago → ${r.dest}` }];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: `Enclosed car transport: Chicago to ${r.destFull}`, serviceType: 'Enclosed car transport',
+  provider: { '@id': new URL(sitePath('/#business'), Astro.site).href, name: site.name },
+  areaServed: [{ '@type': 'City', name: 'Chicago' }, { '@type': 'City', name: r.destFull }],
+  description: r.metaDescription, url: new URL(sitePath(`/routes/${r.slug}/`), Astro.site).href,
+};
+const others = routes.filter((x) => x.slug !== r.slug);
+---
+<Base title={`Chicago to ${r.dest} Enclosed Car Transport`} description={r.metaDescription} crumbs={crumbs} schema={[schema]}>
+  <PageHero eyebrow="Chicago route" title={r.h1} lead={r.intro} crumbs={crumbs}>
+    <ul class="facts">
+      <li><span>Distance</span><strong>{r.miles} mi</strong><em>approx. road miles</em></li>
+      <li><span>Typical transit</span>{isPlaceholder(ops.transitWindow) ? <><strong class="ph">{ops.transitWindow}</strong><em>confirm from real bookings</em></> : <strong>{ops.transitWindow}</strong>}</li>
+      <li><span>Trailer</span><strong>Enclosed</strong><em>shared or single-car</em></li>
+    </ul>
+  </PageHero>
+  <section class="section dark camo-dark">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Start your quote</span>
+        <h2>Chicago → {r.destFull}</h2>
+        <p class="lead">Your origin can be anywhere in Chicagoland. Enter both ZIPs to continue.</p>
+      </div>
+      <QuickQuote title={`Quote Chicago → ${r.dest}`} />
+    </div>
+  </section>
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container">
+      <span class="eyebrow">{pricing.showRanges ? "Seasonal price ranges" : "Pricing"}</span>
+      <h2>{pricing.showRanges ? "What this lane typically costs" : "Your firm, all-in quote for this lane"}</h2>
+      <p class="lead">{r.season}</p>
+      <PriceTable routes={[r.slug]} showRouteColumn={false} />
+      <div style="margin-top:2.5rem"><PriceFactors /></div>
+    </div>
+  </section>
+  <section class="section graphite">
+    <div class="container split rev">
+      <div>
+        <span class="eyebrow">Route notes</span>
+        <h2>Planning a {r.dest} delivery</h2>
+        <ul class="checklist">{r.notes.map((n) => <li>{n}</li>)}</ul>
+      </div>
+      <TransportPhoto photo={r.photo} height="360px" />
+    </div>
+  </section>
+  <section class="section dark">
+    <div class="container narrow">
+      <span class="eyebrow">Questions</span>
+      <h2>Chicago to {r.dest}: FAQ</h2>
+      <Faq items={r.faqs} />
+    </div>
+  </section>
+  <section class="section tight graphite">
+    <div class="container">
+      <h4 class="eyebrow">Other routes from Chicago</h4>
+      <div class="grid g3">{others.map((o) => <a class="card card-camo" href={sitePath(`/routes/${o.slug}/`)}><strong>Chicago → {o.destFull}</strong><p class="muted small" style="margin:.3rem 0 0">{o.miles} mi (approx.)</p></a>)}</div>
+    </div>
+  </section>
+  <CtaBand title={`Ship your car to ${r.dest}, enclosed.`} />
+</Base>
+<style>
+  .facts { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+  .facts li { display: grid; gap: .15rem; border-left: 1px solid var(--gold); padding-left: 1rem; }
+  .facts span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); }
+  .facts strong { font: 500 1.6rem/1.2 var(--serif); }
+  .facts strong.ph { font: 500 .9rem/1.4 var(--mono); }
+  .facts em { font-style: normal; font-size: .78rem; color: var(--steel); }
+</style>

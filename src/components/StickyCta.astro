@@ -1,0 +1,26 @@
+---
+import { sitePath } from '../urls';
+import { contact } from '../config';
+const tel = contact.phoneHref ? `tel:${contact.phoneHref}` : sitePath('/contact/');
+---
+<div class="sticky-cta" id="sticky-cta" aria-label="Quick actions">
+  <a class="btn btn-gold" href={sitePath('/quote/')}>Get a Quote</a>
+  <a class="btn btn-outline" href={tel}>{contact.phoneHref ? 'Call' : 'Contact'}</a>
+</div>
+<script>
+  const bar = document.getElementById('sticky-cta')!;
+  const show = () => bar.classList.toggle('visible', window.scrollY > 420);
+  show(); window.addEventListener('scroll', show, { passive: true });
+</script>
+<style>
+  .sticky-cta { position: fixed; z-index: 40; display: grid; grid-template-columns: 1.4fr 1fr; gap: .6rem;
+    left: 0; right: 0; bottom: 0; padding: .7rem .9rem calc(.7rem + env(safe-area-inset-bottom));
+    background: rgba(14,15,17,.96); border-top: 1px solid var(--smoke-dark); backdrop-filter: blur(10px);
+    transform: translateY(110%); transition: transform .25s; }
+  .sticky-cta.visible { transform: none; }
+  @media (min-width: 900px) {
+    .sticky-cta { left: auto; right: 1.5rem; bottom: 1.5rem; grid-template-columns: auto; padding: 0; background: none; border: 0; backdrop-filter: none; }
+    .sticky-cta .btn-outline { display: none; }
+    .sticky-cta .btn-gold { box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  }
+</style>

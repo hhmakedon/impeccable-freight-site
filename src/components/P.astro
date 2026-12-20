@@ -1,0 +1,10 @@
+---
+// Renders a config value. If it is still a [PLACEHOLDER], it is shown
+// with the visible dashed-gold placeholder style.
+import { isPlaceholder } from '../config';
+interface Props { v: string; href?: string }
+const { v, href } = Astro.props;
+const ph = isPlaceholder(v);
+---
+{ph ? <span class="ph" title="Placeholder: fill in src/config.ts">{v || '[MISSING]'}</span>
+    : href ? <a href={href}>{v}</a> : <Fragment>{v}</Fragment>}

@@ -1,0 +1,91 @@
+---
+import { sitePath } from '../../urls';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TransportPhoto from '../../components/TransportPhoto.astro';
+import QuickQuote from '../../components/QuickQuote.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PriceFactors from '../../components/PriceFactors.astro';
+import { services } from '../../data/services';
+import { routes } from '../../data/routes';
+import { site, pricing } from '../../config';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const crumbs = [{ href: '/services/', label: 'Services' }, { href: `/services/${s.slug}/`, label: s.title }];
+const serviceSchema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: s.title, serviceType: s.title, description: s.metaDescription,
+  provider: { '@id': new URL(sitePath('/#business'), Astro.site).href, name: site.name },
+  areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'City', name: 'Chicago' }],
+  url: new URL(sitePath(`/services/${s.slug}/`), Astro.site).href,
+};
+const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
+---
+<Base title={s.title} description={s.metaDescription} crumbs={crumbs} schema={[serviceSchema]}>
+  <PageHero eyebrow={s.eyebrow} title={s.h1} lead={s.intro} crumbs={crumbs} />
+  <section class="section dark camo-dark">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Who it is for</span>
+        <ul class="checklist">{s.whoFor.map((w) => <li>{w}</li>)}</ul>
+      </div>
+      <TransportPhoto photo={s.photo} height="380px" />
+    </div>
+  </section>
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">What is included</span>
+        <h2>The Impeccable Standard, on every booking</h2>
+        <ul class="checklist">{s.included.map((w) => <li>{w}</li>)}</ul>
+      </div>
+      <div class="grid" style="gap:1rem">
+        {s.details.map((d) => (<div class="card card-camo"><h3>{d.title}</h3><p>{d.body.split(/(\[[^\]]+\])/).map((p) => p.startsWith('[') ? <span class="ph">{p}</span> : p)}</p></div>))}
+      </div>
+    </div>
+  </section>
+  <section class="section graphite">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Pricing</span>
+        <h2>{pricing.showRanges ? "Seasonal ranges first, then a firm quote" : "Your firm, all-in quote"}</h2>
+        <p class="lead">{pricing.note}</p>
+        <PriceFactors />
+        <p style="margin-top:1.5rem"><a class="link-arrow" href={sitePath('/pricing/')}>{pricing.showRanges ? "See ranges by route and season →" : "See what affects your price →"}</a></p>
+      </div>
+      <QuickQuote type={s.quoteType} title={`Quote ${s.title.toLowerCase()}`} />
+    </div>
+  </section>
+  <section class="section dark">
+    <div class="container narrow">
+      <span class="eyebrow">Questions</span>
+      <h2>{s.title}: FAQ</h2>
+      <Faq items={s.faqs} />
+    </div>
+  </section>
+  <section class="section tight graphite">
+    <div class="container">
+      <div class="grid g2">
+        <div>
+          <h4 class="eyebrow">Related services</h4>
+          <ul class="plain">{others.map((o) => <li><a href={sitePath(`/services/${o.slug}/`)}>{o.title}</a></li>)}</ul>
+        </div>
+        <div>
+          <h4 class="eyebrow">Popular routes from Chicago</h4>
+          <ul class="plain">{routes.slice(0, 4).map((r) => <li><a href={sitePath(`/routes/${r.slug}/`)}>Chicago → {r.destFull}</a></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .plain li { padding: .45rem 0; border-bottom: 1px solid var(--smoke-dark); }
+  .plain a { text-decoration: none; }
+  .plain a:hover { color: var(--gold); }
+</style>

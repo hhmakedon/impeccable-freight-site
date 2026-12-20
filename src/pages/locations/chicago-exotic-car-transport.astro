@@ -1,0 +1,90 @@
+---
+import { sitePath } from '../../urls';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import TransportPhoto from '../../components/TransportPhoto.astro';
+import QuickQuote from '../../components/QuickQuote.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PriceTable from '../../components/PriceTable.astro';
+import CredentialStrip from '../../components/CredentialStrip.astro';
+import { routes } from '../../data/routes';
+import { site, contact, pricing } from '../../config';
+const crumbs = [{ href: '/locations/chicago-exotic-car-transport/', label: 'Chicago' }];
+const areas = ['Lombard', 'Oak Brook', 'Hinsdale', 'Naperville', 'Wheaton', 'Downers Grove', 'Schaumburg', 'Barrington', 'Lake Forest', 'Highland Park', 'Winnetka', 'Glencoe', 'Gold Coast', 'Lincoln Park', 'River North', 'St. Charles'];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service', name: 'Enclosed exotic car transport in Chicago', serviceType: 'Enclosed car transport',
+  provider: { '@id': new URL(sitePath('/#business'), Astro.site).href, name: site.name, telephone: contact.phoneSchema },
+  areaServed: [{ '@type': 'City', name: 'Chicago' }, { '@type': 'State', name: 'Illinois' }, ...areas.slice(0, 12).map((a) => ({ '@type': 'Place', name: `${a}, IL` }))],
+  url: new URL(sitePath('/locations/chicago-exotic-car-transport/'), Astro.site).href,
+};
+const faqs = [
+  { q: 'Do you pick up anywhere in Chicagoland?', a: 'Yes: the city, the North Shore, the western and northwest suburbs and beyond. Enter your ZIP to start a quote.' },
+  { q: 'Why enclosed transport in a Chicago winter?', a: 'Road salt, slush and grit are hard on paint and undercarriages. Enclosed transport keeps the car out of the elements for the entire trip.' },
+  { q: 'When is the busiest season leaving Chicago?', a: 'Snowbird season. Southbound demand typically peaks October to January, and northbound demand rises in spring. Booking early helps secure the right equipment.' },
+  { q: 'Can you deliver to a downtown high-rise garage?', a: 'Usually, yes. Share the building\'s loading rules and we coordinate a safe handoff point suitable for a large trailer.' },
+];
+---
+<Base title="Enclosed Exotic Car Transport in Chicago" description="Enclosed exotic, luxury and collector car transport to and from Chicago and the suburbs. Vetted enclosed carriers, verified insurance, one point of contact." crumbs={crumbs} schema={[schema]}>
+  <PageHero eyebrow="Chicago & suburbs" title="Enclosed exotic car transport in Chicago" lead="Based near Lombard in DuPage County, we arrange enclosed transport for Chicagoland's exotic, luxury and collector cars, across town or across the country." crumbs={crumbs}>
+    <div class="btn-row" style="margin-top:2rem"><a class="btn btn-gold" href={sitePath('/quote/')}>Get my all-in price</a><a class="btn btn-outline" href={`tel:${contact.phoneHref}`}>Call {contact.phone}</a></div>
+    <CredentialStrip />
+  </PageHero>
+  <section class="section dark camo-dark">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Local use cases</span>
+        <h2>Why Chicago owners ship enclosed</h2>
+        <ul class="checklist">
+          <li>Snowbird season: sending cars to Florida and Arizona for winter, and home again in spring</li>
+          <li>Salt-season protection: keeping road salt and slush off paint and undercarriages</li>
+          <li>Dealer trades and customer deliveries for Chicagoland exotic and luxury dealers</li>
+          <li>Moves to and from private and climate-controlled storage</li>
+          <li>Auction purchases and consignments</li>
+          <li>Track days and regional events</li>
+        </ul>
+      </div>
+      <QuickQuote from="" title="Quote from Chicago" />
+    </div>
+  </section>
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container">
+      <span class="eyebrow">Areas we serve</span>
+      <h2>Across Chicagoland</h2>
+      <ul class="areas">{areas.map((a) => <li>{a}</li>)}</ul>
+      <p class="small" style="margin-top:1rem">And everywhere in between. Not listed? Enter your ZIP in the quote form.</p>
+    </div>
+  </section>
+  <section class="section graphite">
+    <div class="container">
+      <span class="eyebrow">Popular routes</span>
+      <h2>From Chicago, by season</h2>
+      <p class="lead">{pricing.showRanges ? "Typical ranges by route and season. " : ""}Every exotic shipment is quoted individually.</p>
+      <PriceTable />
+    </div>
+  </section>
+  <section class="section dark">
+    <div class="container split rev">
+      <div>
+        <span class="eyebrow">Local, accountable</span>
+        <h2>One specialist, near Lombard</h2>
+        <p class="lead">You deal with one person from quote to delivery, someone who knows the Chicago market and the lanes that matter to it.</p>
+        <a class="link-arrow" href={sitePath('/why-impeccable/')}>How we vet every carrier →</a>
+      </div>
+      <TransportPhoto photo="urban-pickup" height="360px" />
+    </div>
+  </section>
+  <section class="section graphite">
+    <div class="container narrow">
+      <span class="eyebrow">Questions</span>
+      <h2>Chicago FAQ</h2>
+      <Faq items={faqs} />
+    </div>
+  </section>
+  <CtaBand title="Shipping from Chicago? Start here." />
+</Base>
+<style>
+  .areas { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .areas li { border: 1px solid #d6d0c4; background: #fff; padding: .45rem .9rem; border-radius: 999px; font-size: .9rem; }
+</style>

@@ -1,0 +1,76 @@
+---
+import { sitePath } from '../urls';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TransportPhoto from '../components/TransportPhoto.astro';
+import CtaBand from '../components/CtaBand.astro';
+import P from '../components/P.astro';
+import { terms, ops, pricing } from '../config';
+const crumbs = [{ href: '/how-it-works/', label: 'How it works' }];
+const timeline = [
+  { t: 'Request', d: 'Share your pickup and delivery locations, vehicle and preferred timing. Include any low-clearance or access needs.' + (pricing.showRanges ? ' Check our seasonal ranges first if you like.' : ''), get: 'A confirmation after you submit.' },
+  { t: 'Firm, all-in quote', d: 'A specialist reviews your car, lane, season and timing and confirms a firm, all-in price.', get: 'Your quote, within the response time below, with what is included.' },
+  { t: 'Book & carrier assignment', d: 'Once you approve, we place your car with a vetted enclosed carrier that meets our standard for your vehicle.', get: 'The carrier\'s name, USDOT number, driver contact and certificate of insurance, before pickup.' },
+  { t: 'Pickup', d: 'The driver inspects the car with you, documents its condition with photos on the Bill of Lading, and loads it with soft straps or a liftgate as needed.', get: 'A signed Bill of Lading with condition notes and photos.' },
+  { t: 'In transit', d: 'Your specialist keeps you updated and handles any schedule changes.', get: 'Proactive updates by your preferred channel.' },
+  { t: 'Delivery', d: 'You inspect the car with the driver against the pickup report and sign off.', get: 'A delivery inspection and sign-off.' },
+];
+const prep = ['Wash the car so the inspection is accurate', 'Note existing chips, scratches and wheel marks', 'Remove personal items and toll transponders', 'Leave about a quarter tank of fuel, or charge an EV to the level your carrier specifies', 'Disable alarms or share instructions; note any nose-lift or transport mode', 'Provide one set of keys and any special instructions'];
+---
+<Base title="How It Works" description="How enclosed car transport works with Impeccable Freight: request, firm quote, carrier named before pickup, photo inspection, delivery." crumbs={crumbs}>
+  <PageHero eyebrow="How it works" title="From request to delivery, with nothing left vague" lead="Here is exactly what happens, and what you receive at each step." crumbs={crumbs} />
+  <section class="section dark camo-dark">
+    <div class="container">
+      <ol class="timeline">
+        {timeline.map((s, i) => (
+          <li>
+            <span class="num">0{i + 1}</span>
+            <div><h3>{s.t}</h3><p class="muted">{s.d}</p><p class="small"><strong class="gold">You receive:</strong> {s.get}</p></div>
+          </li>
+        ))}
+      </ol>
+      <p class="small muted">Quote response time: <P v={terms.quoteResponseTime} /> · Payment: <P v={terms.depositPolicy} /> · Quote validity: <P v={terms.quoteValidity} /></p>
+    </div>
+  </section>
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Broker, explained</span>
+        <h2>What a transport broker does for you</h2>
+        <p>A transport broker matches your car with an independent carrier equipped for the route and the vehicle.</p>
+        <ul class="checklist">
+          <li>We vet carriers before they are offered a load: authority, insurance, safety record, equipment</li>
+          <li>We re-check authority and insurance at dispatch</li>
+          <li>We name the carrier to you before pickup, and you approve it</li>
+          <li>We stay your single point of contact until delivery</li>
+        </ul>
+        <a class="link-arrow" href={sitePath('/legal/broker-disclosure/')}>Read our broker disclosure →</a>
+      </div>
+      <TransportPhoto photo="tie-down-track" height="420px" />
+    </div>
+  </section>
+  <section class="section graphite">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Preparing your car</span>
+        <h2>Before pickup</h2>
+        <ul class="checklist">{prep.map((p) => <li>{p}</li>)}</ul>
+      </div>
+      <div class="card card-camo">
+        <span class="eyebrow">If something goes wrong</span>
+        <h3>Clear process, documented</h3>
+        <p class="muted">Any issue is noted on the Bill of Lading at delivery, with photos. Claims are filed against the carrier's cargo insurance; we provide the Bill of Lading, dispatch record and carrier details and coordinate with you and the carrier until it is resolved.</p>
+        <p class="small"><span class="ph">{ops.claimsProcess}</span></p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .timeline { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0; }
+  .timeline li { display: grid; grid-template-columns: 80px 1fr; gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--smoke-dark); }
+  .timeline .num { font: 500 2.4rem/1 var(--serif); color: var(--gold); }
+  .gold { color: var(--gold); }
+  @media (max-width: 560px) { .timeline li { grid-template-columns: 52px 1fr; gap: 1rem; } .timeline .num { font-size: 1.8rem; } }
+</style>

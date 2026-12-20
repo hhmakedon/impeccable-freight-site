@@ -1,0 +1,34 @@
+---
+import { sitePath } from '../../urls';
+import Base from '../../layouts/Base.astro';
+import P from '../../components/P.astro';
+import { contact, terms, leads } from '../../config';
+
+const crumbs = [
+  { href: '/quote/', label: 'Quote' },
+  { href: leads.nextPath, label: 'Thank you' },
+];
+const formPending = leads.formAction.includes('[');
+---
+<Base title="Request received" description="Thank you. A transport specialist will confirm your firm, all-in quote." crumbs={crumbs} noindex hideSticky>
+  <section class="section light">
+    <div class="container" style="max-width: 44rem">
+      <div class="card card-camo thanks">
+        <span class="eyebrow">{formPending ? 'Preview request' : 'Request received'}</span>
+        <h1>Thank you.</h1>
+        {formPending
+          ? <p class="lead">Your request was saved in this browser. Call us to get a quote.</p>
+          : <p class="lead">A transport specialist will confirm your firm, all-in price <P v={terms.quoteResponseTime} />.</p>}
+        <div class="btn-row" style="margin-top:1.5rem">
+          <a class="btn btn-gold" href={`tel:${contact.phoneHref}`}>Call now · {contact.phone}</a>
+          <a class="btn btn-outline" href={sitePath('/how-it-works/')}>What happens next</a>
+        </div>
+        <p class="small muted" style="margin-top:1.25rem">{contact.serviceAreaNote}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .thanks { padding: clamp(1.5rem, 4vw, 3rem); }
+  .thanks h1 { font-size: clamp(2.2rem, 4vw, 3rem); margin: .35rem 0 1rem; }
+</style>

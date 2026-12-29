@@ -1,0 +1,28 @@
+---
+interface Props { name: string; class?: string }
+const { name, class: cls = 'icon' } = Astro.props;
+const paths: Record<string, string> = {
+  shield: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z M9 12l2 2 4-4',
+  trailer: 'M2 7h14v9H2z M16 10h3l3 3v3h-6 M6 19a2 2 0 100-4 2 2 0 000 4z M18 19a2 2 0 100-4 2 2 0 000 4z',
+  lift: 'M3 20h18 M5 16h14 M8 16V9 M16 16V9 M6 9h12l-2-4H8z',
+  strap: 'M4 12a8 8 0 1016 0 8 8 0 00-16 0z M12 4v16 M4 12h16',
+  camera: 'M4 8h3l2-3h6l2 3h3v11H4z M12 17a4 4 0 100-8 4 4 0 000 8z',
+  id: 'M3 5h18v14H3z M7 15c.5-2 4.5-2 5 0 M9.5 11a1.5 1.5 0 100-3 1.5 1.5 0 000 3z M14 9h4 M14 13h4',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z',
+  doc: 'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7',
+  pin: 'M12 21s-7-6.2-7-11a7 7 0 1114 0c0 4.8-7 11-7 11z M12 12a2 2 0 100-4 2 2 0 000 4z',
+  clock: 'M12 21a9 9 0 100-18 9 9 0 000 18z M12 7v5l3 2',
+  key: 'M14 10a4 4 0 11-8 0 4 4 0 018 0z M13 12l8 8 M18 17l2-2',
+  flag: 'M5 21V4 M5 4h12l-2 4 2 4H5',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
+  check: 'M5 12l5 5 9-10',
+  route: 'M6 19a2 2 0 100-4 2 2 0 000 4z M18 9a2 2 0 100-4 2 2 0 000 4z M6 15V9a3 3 0 013-3h7 M18 9v6a3 3 0 01-3 3H8',
+  bolt: 'M13 2L4 14h7l-1 8 9-12h-7z',
+  building: 'M4 21V5l8-3 8 3v16 M9 21v-5h6v5 M8 8h2 M14 8h2 M8 12h2 M14 12h2',
+  gavel: 'M14 4l6 6 M11 7l6 6 M12.5 5.5l-6 6 M4 20l7-7 M3 21h8',
+};
+const d = paths[name] ?? paths.check;
+---
+<svg class={cls} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {d.split(' M').map((seg, i) => <path d={(i === 0 ? '' : 'M') + seg} />)}
+</svg>

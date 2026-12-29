@@ -1,0 +1,50 @@
+---
+import { sitePath } from '../urls';
+// Season-aware price-range table driven entirely by `pricing` in src/config.ts.
+// If pricing.showRanges is false, shows the fallback message instead of numbers.
+import { pricing, isPlaceholder } from '../config';
+import { routes } from '../data/routes';
+interface Props { routes?: string[]; showRouteColumn?: boolean; compact?: boolean }
+const { routes: only, showRouteColumn = true, compact = false } = Astro.props;
+const list = routes.filter((r) => !only || only.includes(r.slug));
+const cell = (v?: string) => v ?? '[$X–$Y]';
+---
+<div class={`price-table ${compact ? 'compact' : ''}`}>
+  {pricing.showRanges ? (
+    <>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              {showRouteColumn && <th scope="col">Route</th>}
+              <th scope="col">Trailer</th>
+              {pricing.seasons.map((s) => <th scope="col">{s.label}<span class="when">{s.when}</span></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {list.map((r) => pricing.trailerTypes.map((t, i) => (
+              <tr>
+                {showRouteColumn && i === 0 && <th scope="row" rowspan={pricing.trailerTypes.length}><a href={sitePath(`/routes/${r.slug}/`)}>Chicago → {r.destFull}</a></th>}
+                <td>{t.label}</td>
+                {pricing.seasons.map((s) => {
+                  const v = cell(pricing.routeRates[r.slug]?.[t.key]?.[s.key]);
+                  return <td>{isPlaceholder(v) ? <span class="ph">{v}</span> : v}</td>;
+                })}
+              </tr>
+            )))}
+          </tbody>
+        </table>
+      </div>
+      <p class="pt-note"><strong>{pricing.note}</strong> <span class="ph">{pricing.rangesAsOf}</span></p>
+    </>
+  ) : (
+    <p class="pt-fallback">{pricing.fallback} <a class="link-arrow" href={sitePath('/quote/')}>Get my firm quote →</a></p>
+  )}
+</div>
+<style>
+  .price-table th[scope='row'] a { text-decoration: none; font-weight: 600; }
+  .price-table .when { display: block; font-size: .68rem; letter-spacing: .02em; text-transform: none; font-weight: 400; margin-top: .2rem; }
+  .pt-note { font-size: .9rem; margin-top: 1rem; }
+  .pt-fallback { border: 1px dashed currentColor; padding: 1rem 1.25rem; border-radius: var(--radius); }
+  .compact td, .compact th { padding: .65rem .8rem; }
+</style>

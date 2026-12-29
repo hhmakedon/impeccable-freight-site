@@ -1,0 +1,27 @@
+---
+import { sitePath } from '../../urls';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services';
+const icons = ['trailer', 'key', 'bolt', 'star', 'building', 'flag', 'clock'];
+---
+<Base title="Enclosed Transport Services" description="Enclosed, single-car, exotic, classic, dealer and auction, event and expedited car transport, arranged with vetted enclosed carriers." crumbs={[{ href: '/services/', label: 'Services' }]}>
+  <PageHero eyebrow="Services" title="Enclosed transport for every exceptional car" lead="Every service shares one standard: enclosed equipment, verified carriers, photo-documented inspections and one point of contact." crumbs={[{ href: '/services/', label: 'Services' }]} />
+  <div class="camo-divider" aria-hidden="true"></div>
+  <section class="section light">
+    <div class="container grid g3">
+      {services.map((s, i) => (
+        <a class="card card-camo" href={sitePath(`/services/${s.slug}/`)}>
+          <Icon name={icons[i]} />
+          <span class="eyebrow">{s.eyebrow}</span>
+          <h3>{s.title}</h3>
+          <p>{s.metaDescription}</p>
+          <span class="link-arrow">Learn more →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

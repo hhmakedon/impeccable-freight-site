@@ -1,0 +1,24 @@
+---
+import { sitePath } from '../../urls';
+import Legal from '../../layouts/Legal.astro';
+import P from '../../components/P.astro';
+import { site, terms, legal, pricing } from '../../config';
+---
+<Legal title="Terms of Service" slug="terms" description="Terms governing quotes and transportation arranged by Impeccable Freight.">
+  <h2>Our role</h2>
+  <p>See the <a href={sitePath('/legal/broker-disclosure/')}>Broker Disclosure</a> for {site.name}’s broker credentials and carrier selection standards.</p>
+  <h2>Quotes</h2>
+  <p>{pricing.showRanges ? "Price ranges on this website are estimates that vary by season, route and vehicle." : "Rates vary by season, route and vehicle."} A firm, all-in quote is provided after you submit a request and is valid for <P v={terms.quoteValidity} />.</p>
+  <h2>Booking and payment</h2>
+  <p><P v={terms.depositPolicy} /> Accepted payment methods: <P v={terms.paymentMethods} />.</p>
+  <h2>Cancellations and changes</h2>
+  <p><P v={terms.cancellationPolicy} /></p>
+  <h2>Vehicle preparation and personal items</h2>
+  <p>Customers must disclose vehicle condition, modifications and operability accurately. Personal items should be removed; carrier cargo insurance generally does not cover them.</p>
+  <h2>Pickup and delivery windows</h2>
+  <p>Pickup and delivery dates are estimates unless a guaranteed service is purchased and confirmed in writing. <span class="ph">{legal.guaranteedTerms}</span></p>
+  <h2>Damage and claims</h2>
+  <p>Any damage must be noted on the Bill of Lading at delivery. Claims are made against the carrier's cargo insurance. <span class="ph">{legal.claimsDeadlines}</span></p>
+  <h2>Limitation of liability, governing law</h2>
+  <p><span class="ph">{legal.liability}</span></p>
+</Legal>

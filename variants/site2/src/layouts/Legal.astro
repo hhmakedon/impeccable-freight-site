@@ -1,0 +1,18 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { legal } from '../config';
+interface Props { title: string; description: string; slug: string; updated?: string }
+const { title, description, slug, updated = legal.effectiveDate } = Astro.props;
+const crumbs = [{ href: `/legal/${slug}/`, label: title }];
+---
+<Base title={title} description={description} crumbs={crumbs}>
+  <PageHero eyebrow="Legal" title={title} crumbs={crumbs} />
+  <section class="section light">
+    <div class="container prose">
+      <div class="notice"><strong>DRAFT TEMPLATE:</strong> this page is a placeholder outline and must be reviewed and completed by qualified counsel before launch. <span class="ph">{legal.reviewFlag}</span></div>
+      <p class="small">Effective: <span class="ph">{updated}</span></p>
+      <slot />
+    </div>
+  </section>
+</Base>

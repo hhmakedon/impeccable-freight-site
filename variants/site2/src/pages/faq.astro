@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { generalFaqs } from '../data/faqs';
+import { pricing } from '../config';
+const crumbs = [{ href: '/faq/', label: 'FAQ' }];
+const more = [
+  { q: 'How much does enclosed exotic car transport cost?', a: `${pricing.note} ${pricing.showRanges ? 'See typical ranges by route and season' : 'See what affects your price'} on our pricing page.` },
+  { q: 'When is peak season?', a: 'Snowbird season: roughly October to January southbound and spring northbound. Off-peak dates usually cost less and offer more scheduling choice.' },
+  { q: 'Can I leave personal items in the car?', a: 'Please do not. Carrier cargo insurance generally covers the vehicle, not loose personal contents.' },
+  { q: 'Do I need to be present at pickup and delivery?', a: 'You or someone you designate should be present to complete the inspection and sign the Bill of Lading.' },
+  { q: 'Do you ship non-running vehicles?', a: 'Yes. Mark the vehicle as not operable in the quote form and we will book a carrier with a winch.' },
+  { q: 'Do you serve Alaska, Hawaii or international destinations?', a: 'We focus on the contiguous United States. Ask us about other destinations.' },
+];
+const all = [...generalFaqs, ...more];
+---
+<Base title="FAQ" description="Answers about enclosed exotic car transport: broker vs carrier, insurance, verification, liftgates, pricing and seasons." crumbs={crumbs}>
+  <PageHero eyebrow="FAQ" title="Questions, answered plainly" crumbs={crumbs} />
+  <section class="section dark camo-dark">
+    <div class="container narrow"><Faq items={all} /></div>
+  </section>
+  <CtaBand title="Still have a question?" text="Talk to a specialist, or start a quote and ask in the notes." />
+</Base>

@@ -1,0 +1,8 @@
+---
+// Placeholder block for future real photography. No stock or hotlinked images.
+interface Props { label: string; minHeight?: string; class?: string }
+const { label, minHeight = '320px', class: cls = '' } = Astro.props;
+---
+<div class={`img-ph ${cls}`} style={`min-height:${minHeight}`} role="img" aria-label={`Photo placeholder: ${label}`}>
+  <span>[PHOTO: {label}]</span>
+</div>

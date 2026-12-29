@@ -41,6 +41,7 @@ const standard = [
             <tbody>
               <tr><th scope="row">Broker MC number</th><td><P v={credentials.brokerMC} /></td></tr>
               <tr><th scope="row">USDOT number</th><td><P v={credentials.brokerUSDOT} /></td></tr>
+              <tr><th scope="row">Broker authority</th><td><a href={credentials.brokerAuthorityUrl}>{credentials.brokerAuthorityStatus} in FMCSA Motus</a></td></tr>
               <tr><th scope="row">Broker bond (BMC-84)</th><td><P v={credentials.bond} /></td></tr>
               <tr><th scope="row">Contingent cargo coverage</th><td><P v={credentials.contingentCargo} /></td></tr>
               <tr><th scope="row">FMCSA SAFER</th><td>{credentials.brokerSaferUrl ? <a href={credentials.brokerSaferUrl} target="_blank" rel="noopener">View record ↗</a> : <span class="ph">{ops.saferLinkMissing}</span>}</td></tr>

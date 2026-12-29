@@ -21,6 +21,7 @@ const formPending = leads.formAction.includes('[');
           : <p class="lead">A transport specialist will confirm your firm, all-in price <P v={terms.quoteResponseTime} />.</p>}
         <div class="btn-row" style="margin-top:1.5rem">
           <a class="btn btn-gold" href={`tel:${contact.phoneHref}`}>Call now · {contact.phone}</a>
+          <a class="btn btn-outline" href={`tel:${contact.secondaryPhoneHref}`}>Call {contact.secondaryPhone}</a>
           <a class="btn btn-outline" href={sitePath('/how-it-works/')}>What happens next</a>
         </div>
         <p class="small muted" style="margin-top:1.25rem">{contact.serviceAreaNote}</p>

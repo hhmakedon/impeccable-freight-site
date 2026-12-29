@@ -1,15 +1,11 @@
 ---
 import Legal from '../../layouts/Legal.astro';
 import P from '../../components/P.astro';
-import { site, credentials, contact, legal, pricing, brokerAuthorityListed } from '../../config';
+import { site, credentials, contact, legal, pricing } from '../../config';
 ---
 <Legal title="Broker Disclosure" slug="broker-disclosure" description="Broker credentials and carrier selection standards for Impeccable Freight.">
   <h2>Broker credentials</h2>
-  {brokerAuthorityListed ? (
-    <p>{site.legalName} is listed with the Federal Motor Carrier Safety Administration (FMCSA) under MC <P v={credentials.brokerMC} /> and USDOT <P v={credentials.brokerUSDOT} />.</p>
-  ) : (
-    <p>Broker credentials for {site.legalName} are pending publication.</p>
-  )}
+  <p>FMCSA Motus lists MC {credentials.brokerMC} for {site.legalName} with broker authority <a href={credentials.brokerAuthorityUrl}>{credentials.brokerAuthorityStatus}</a>. The company’s USDOT number is <a href={credentials.brokerSaferUrl}>{credentials.brokerUSDOT}</a>.</p>
   <p>Independent, FMCSA-authorized motor carriers handle vehicle pickup, transport and delivery.</p>
   <h2>Carrier selection</h2>
   <p>Before a shipment is dispatched, we verify the assigned carrier's active operating authority and cargo insurance. Before pickup, we provide you with the carrier's company name, USDOT number and certificate of insurance.</p>
@@ -18,6 +14,6 @@ import { site, credentials, contact, legal, pricing, brokerAuthorityListed } fro
   <h2>Pricing</h2>
   <p>{pricing.showRanges ? "Published price ranges are estimates that vary by season, route and vehicle." : "Rates vary by season, route and vehicle."} Your firm, all-in quote is provided after you submit a request.</p>
   <h2>Contact</h2>
-  <p>Questions about this disclosure: <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a> · <P v={contact.email} /></p>
+  <p>Questions about this disclosure: <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a> or <a href={`tel:${contact.secondaryPhoneHref}`}>{contact.secondaryPhone}</a> · <P v={contact.email} /></p>
   <p class="ph">{legal.brokerDisclosureCounselNote}</p>
 </Legal>

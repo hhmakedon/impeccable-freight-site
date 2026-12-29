@@ -1,3 +1,5 @@
+import { brokerRegistration, phoneNumbers } from '../../../src/company-details';
+
 /**
  * ===================================================================
  *  IMPECCABLE FREIGHT: SINGLE SOURCE OF TRUTH FOR ALL PLACEHOLDERS
@@ -29,13 +31,7 @@ export const site = {
 };
 
 export const contact = {
-  phone: '224-204-9700',
-  /** E.164 for tel: links. */
-  phoneHref: '+12242049700',
-  /** Format used in schema.org markup. */
-  phoneSchema: '+1-224-204-9700',
-  secondaryPhone: '773-519-6281',
-  secondaryPhoneHref: '+17735196281',
+  ...phoneNumbers,
   email: 'quotes@impeccablefreight.com',
   hours: 'Daily 8 AM–8 PM CT',
   /** No public street address by design: schema uses service area only. */
@@ -44,10 +40,7 @@ export const contact = {
 };
 
 export const credentials = {
-  brokerMC: '[MC # PENDING]',
-  brokerUSDOT: '5789745',
-  /** FMCSA SAFER company snapshot. The listing and operating authority are separate. */
-  brokerSaferUrl: 'https://safer.fmcsa.dot.gov/query.asp?searchtype=ANY&query_type=queryCarrierSnapshot&query_param=USDOT&query_string=5789745',
+  ...brokerRegistration,
   bond: '[BMC-84 BOND AMOUNT PENDING]',
   contingentCargo: '[CONTINGENT CARGO COVERAGE, ONLY IF PURCHASED]',
   minPartnerCargoLimit: '[MINIMUM PARTNER CARGO LIMIT]',

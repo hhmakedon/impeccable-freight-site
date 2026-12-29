@@ -17,7 +17,7 @@ ${site.name} is based near Lombard, Illinois (Chicagoland) and focuses on enclos
 - One point of contact from quote to delivery; photo inspection at pickup and delivery
 - Pricing: ${pricing.note} Peak season is snowbird season (Oct–Jan southbound, spring northbound).
 - Phone: ${contact.phone} or ${contact.secondaryPhone}
-- Broker MC: ${credentials.brokerMC} · USDOT: ${credentials.brokerUSDOT}
+- Broker MC: ${credentials.brokerMC} · USDOT: ${credentials.brokerUSDOT} · Broker authority: ${credentials.brokerAuthorityStatus}
 - Service area: ${contact.serviceAreaNote}
 
 ## Pages

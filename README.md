@@ -42,6 +42,7 @@ Use `PUBLIC_SITE_URL` for another preview host. The comparison build defaults to
 ## Where things live
 
 - `src/config.ts`: **the single source of every placeholder** (credentials, contact, pricing ranges, terms, legal text flags, lead destination). Any value in `[BRACKETS]` renders on the site as a visible dashed-gold placeholder.
+- `src/company-details.ts`: the phone numbers and federal registration fields shared by all three previews.
 - `src/data/`: services, Chicago routes, FAQs, navigation, sitemap page list.
 - `src/pages/`: page templates; `sitemap.xml.ts`, `robots.txt.ts` and `llms.txt.ts` generate those files.
 - `src/styles/global.css`: palette (Obsidian, Graphite, Porcelain, Champagne Gold `#C8A96A`), type (Cormorant Garamond and Inter), camo texture utilities.
@@ -66,9 +67,10 @@ The dealer and contact forms still use the local preview fallback (`impeccable_d
 
 **Credentials and legal entity**
 - [ ] `site.legalName`: legal entity name
-- [ ] `credentials.brokerMC`: broker MC number
-- [ ] `credentials.brokerUSDOT`: USDOT number
-- [ ] `credentials.brokerSaferUrl`: FMCSA SAFER link (replaces `ops.saferLinkMissing`)
+- [x] `credentials.brokerMC`: assigned broker MC number
+- [ ] `credentials.brokerAuthorityStatus`: confirm operating authority after the pending application is approved
+- [x] `credentials.brokerUSDOT`: USDOT number
+- [x] `credentials.brokerSaferUrl`: FMCSA SAFER company record
 - [ ] `credentials.bond`: BMC-84 bond amount
 - [ ] `credentials.contingentCargo`: only if a policy is actually purchased; otherwise remove the line
 - [ ] `credentials.minPartnerCargoLimit`: minimum cargo limit required of carriers
@@ -79,7 +81,7 @@ The dealer and contact forms still use the local preview fallback (`impeccable_d
 - [ ] `contact.email`: business email
 - [ ] `contact.hours`: business hours
 - [ ] `contact.googleBusinessProfileUrl`: once the profile exists
-- [x] `contact.phone`: 224-204-9700 (set)
+- [x] `contact.phone` and `contact.secondaryPhone`: both phone numbers
 - [x] No street address, by design (schema uses service area only)
 
 **Terms**

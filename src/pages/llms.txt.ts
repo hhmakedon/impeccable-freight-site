@@ -16,8 +16,8 @@ ${site.name} is based near Lombard, Illinois (Chicagoland) and focuses on enclos
 - Before pickup the customer receives the carrier's company name, USDOT number and certificate of insurance
 - One point of contact from quote to delivery; photo inspection at pickup and delivery
 - Pricing: ${pricing.note} Peak season is snowbird season (Oct–Jan southbound, spring northbound).
-- Phone: ${contact.phone}
-- Broker MC: ${credentials.brokerMC} · USDOT: ${credentials.brokerUSDOT} (placeholders until authority is active)
+- Phones: ${contact.phone}, ${contact.secondaryPhone}
+- Broker MC: ${credentials.brokerMC} · USDOT: ${credentials.brokerUSDOT} · Broker authority: ${credentials.brokerAuthorityStatus}
 - Service area: ${contact.serviceAreaNote}
 
 ## Pages

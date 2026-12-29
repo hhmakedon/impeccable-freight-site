@@ -1,3 +1,5 @@
+import { brokerRegistration, phoneNumbers } from './company-details';
+
 /**
  * ===================================================================
  *  IMPECCABLE FREIGHT: SINGLE SOURCE OF TRUTH FOR ALL PLACEHOLDERS
@@ -29,11 +31,7 @@ export const site = {
 };
 
 export const contact = {
-  phone: '224-204-9700',
-  /** E.164 for tel: links. */
-  phoneHref: '+12242049700',
-  /** Format used in schema.org markup. */
-  phoneSchema: '+1-224-204-9700',
+  ...phoneNumbers,
   email: 'quotes@impeccablefreight.com',
   hours: 'Daily 8 AM–8 PM CT',
   /** No public street address by design: schema uses service area only. */
@@ -42,10 +40,7 @@ export const contact = {
 };
 
 export const credentials = {
-  brokerMC: '[MC # PENDING]',
-  brokerUSDOT: '[USDOT # PENDING]',
-  /** FMCSA SAFER company snapshot URL. Leave '' until the number is active. */
-  brokerSaferUrl: '',
+  ...brokerRegistration,
   bond: '[BMC-84 BOND AMOUNT PENDING]',
   contingentCargo: '[CONTINGENT CARGO COVERAGE, ONLY IF PURCHASED]',
   minPartnerCargoLimit: '[MINIMUM PARTNER CARGO LIMIT]',
@@ -174,7 +169,3 @@ export const leads = {
 
 /** Helper: is this value still a placeholder? */
 export const isPlaceholder = (v: string | undefined | null) => !v || /^\[.*\]$/.test(v.trim());
-
-export const brokerAuthorityListed = Boolean(
-  credentials.brokerSaferUrl && !isPlaceholder(credentials.brokerMC) && !isPlaceholder(credentials.brokerUSDOT),
-);

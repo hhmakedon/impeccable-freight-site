@@ -2,7 +2,6 @@
 import { sitePath } from '../urls';
 import { mainNav } from '../data/nav';
 import { contact } from '../config';
-import P from './P.astro';
 const path = Astro.url.pathname;
 ---
 <header class="site-header" id="site-header">
@@ -25,8 +24,10 @@ const path = Astro.url.pathname;
       </ul>
     </nav>
     <div class="hdr-cta">
-      <span class="hdr-phone small"><P v={contact.phone} href={contact.phoneHref ? `tel:${contact.phoneHref}` : undefined} /></span>
-      <a class="hdr-call" href={`tel:${contact.phoneHref}`} aria-label={`Call ${contact.phone}`}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a>
+      <div class="hdr-phone small">
+        <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>
+        <a href={`tel:${contact.secondaryPhoneHref}`}>{contact.secondaryPhone}</a>
+      </div>
       <a class="btn btn-gold hdr-btn" href={sitePath('/quote/')}>Get a Quote</a>
       <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
     </div>
@@ -46,6 +47,7 @@ const path = Astro.url.pathname;
       </ul>
       <a class="btn btn-gold" href={sitePath('/quote/')} style="width:100%;margin-top:1.5rem">Get a Quote</a>
       <a class="btn btn-outline" href={`tel:${contact.phoneHref}`} style="width:100%;margin-top:.75rem">Call {contact.phone}</a>
+      <a class="btn btn-outline" href={`tel:${contact.secondaryPhoneHref}`} style="width:100%;margin-top:.75rem">Call {contact.secondaryPhone}</a>
     </nav>
   </div>
 </header>
@@ -92,11 +94,21 @@ const path = Astro.url.pathname;
   .mobile-nav ul { list-style: none; margin: 0; padding: 0; }
   .mobile-nav > nav > ul > li > a { display: block; padding: .9rem 0; font: 500 1.5rem/1.2 var(--serif); text-decoration: none; border-bottom: 1px solid var(--smoke-dark); }
   .m-sub a { display: block; padding: .5rem 0 .5rem 1rem; color: var(--steel-light); text-decoration: none; font-size: .95rem; }
+  .hdr-phone { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; line-height: 1.2; white-space: nowrap; }
   .hdr-phone a { color: var(--porcelain); text-decoration: none; font-family: var(--mono); letter-spacing: .02em; }
   .hdr-phone a:hover { color: var(--gold); }
-  .hdr-call { display: none; width: 46px; height: 46px; align-items: center; justify-content: center; border: 1px solid var(--smoke-dark); border-radius: var(--radius); color: var(--gold); }
-  @media (max-width: 1100px) { .hdr-phone { display: none; } .hdr-call { display: inline-flex; } }
+  @media (max-width: 1100px) {
+    .hdr, .hdr-cta { gap: .75rem; }
+    .desk-nav ul { gap: .9rem; }
+    .hdr-phone { font-size: .8rem; }
+  }
   @media (max-width: 960px) { .desk-nav { display: none; } .burger { display: block; } }
-  @media (max-width: 420px) { .hdr-btn { display: none; } }
+  @media (max-width: 560px) {
+    .hdr-btn { display: none; }
+    .hdr, .hdr-cta { gap: .45rem; }
+    .wm-main { font-size: clamp(1rem, 3.8vw, 1.35rem); }
+    .wm-sub { letter-spacing: .4em; }
+    .burger { width: 40px; padding-inline: 9px; }
+  }
   :global(body.nav-open) { overflow: hidden; }
 </style>

@@ -14,6 +14,7 @@ const crumbs = [{ href: '/contact/', label: 'Contact' }];
         <div class="card card-camo contact-card">
           <span class="eyebrow">Call or text</span>
           <a class="big" href={`tel:${contact.phoneHref}`}>{contact.phone}</a>
+          <a class="big" href={`tel:${contact.secondaryPhoneHref}`}>{contact.secondaryPhone}</a>
           <span class="eyebrow" style="margin-top:1.5rem">Email</span>
           <p><P v={contact.email} /></p>
           <span class="eyebrow" style="margin-top:1.5rem">Hours</span>

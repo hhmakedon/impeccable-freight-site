@@ -1,8 +1,8 @@
-import { brokerAuthorityListed, credentials, terms } from '../config';
+import { credentials, terms } from '../config';
 // Answers may include placeholder tokens like [X BUSINESS HOURS]; the Faq component renders them visibly.
 export const generalFaqs = [
   { q: 'Are you a broker or a carrier?', a: 'Impeccable Freight’s brokerage model pairs customers with independent enclosed carriers. Before pickup, customers receive the assigned carrier’s name, USDOT number and certificate of insurance.' },
-  { q: 'How do I verify you?', a: brokerAuthorityListed ? `Look up MC ${credentials.brokerMC} and USDOT ${credentials.brokerUSDOT} in the FMCSA SAFER database. Verify the assigned carrier the same way before pickup.` : 'Impeccable Freight’s broker credentials are pending publication. You can check an assigned carrier’s record in the FMCSA SAFER database using its USDOT number.' },
+  { q: 'How do I verify you?', a: `Look up USDOT ${credentials.brokerUSDOT} in FMCSA Motus to see MC ${credentials.brokerMC} and its current broker authority status. You can look up an assigned carrier using its own USDOT number.` },
   { q: 'How do you choose carriers?', a: 'Every carrier must have active FMCSA operating authority, current cargo insurance that fits your vehicle\'s value, a satisfactory safety record and enclosed equipment suited to the car (including a liftgate when needed). We re-check authority and insurance at dispatch, not just at onboarding.' },
   { q: 'Is my car insured during transport?', a: 'Your vehicle is covered by the assigned carrier\'s cargo insurance. We match coverage to the value you declare and send you the certificate before pickup. Personal items left in the car are generally not covered.' },
   { q: 'How quickly will I get a price?', a: `We confirm a firm, all-in price ${terms.quoteResponseTime} of your request.` },

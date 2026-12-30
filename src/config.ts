@@ -193,10 +193,13 @@ export const legal = {
 };
 
 const quoteEndpoint = import.meta.env.QUOTE_FORM_ENDPOINT?.trim() ?? '';
+const quoteInboxEndpoint = `https://formsubmit.co/${contact.email}`;
 
 export const leads = {
-  /** FormSubmit's public endpoint issued after the recipient confirms activation. */
-  formAction: /^https:\/\/formsubmit\.co\/[a-z0-9_-]{16,}$/i.test(quoteEndpoint) ? quoteEndpoint : '',
+  /** The quote mailbox endpoint or the public FormSubmit URL issued after activation. */
+  formAction: quoteEndpoint === quoteInboxEndpoint || /^https:\/\/formsubmit\.co\/[a-z0-9_-]{16,}$/i.test(quoteEndpoint)
+    ? quoteEndpoint
+    : '',
   nextPath: '/quote/thank-you/',
 };
 

@@ -50,7 +50,7 @@ Use `PUBLIC_SITE_URL` to change the address used for canonical URLs and internal
 
 ## Leads (TODO)
 
-The quote form posts to FormSubmit, which delivers submissions to the activated mailbox. Activate the form for `quotes@impeccablefreight.com` and set the random-string URL from the confirmation message as the `QUOTE_FORM_ENDPOINT` GitHub Actions repository variable. Then run the **Deploy website** workflow. For local builds, set the same environment variable before building.
+The quote form posts to FormSubmit using the `QUOTE_FORM_ENDPOINT` GitHub Actions repository variable. The initial endpoint is `https://formsubmit.co/quotes@impeccablefreight.com`. Open the activation email in the quotes inbox to enable delivery. The same endpoint works after activation, and the public random-string URL from FormSubmit can replace it. For local builds, set the same environment variable before building.
 
 When the endpoint is missing or invalid, the quote page offers email and phone links. FormSubmit redirects to the confirmation page after receiving a submission.
 
@@ -107,7 +107,7 @@ The dealer and contact forms still use the local preview fallback (`impeccable_d
 - [ ] `legal.guaranteedTerms`, `legal.claimsDeadlines`, `legal.liability`
 
 **Leads**
-- [ ] Set `QUOTE_FORM_ENDPOINT` after FormSubmit activation and verify receipt at the quote mailbox.
+- [ ] Confirm FormSubmit activation and verify receipt at the quote mailbox.
 
 **Imagery**
 - [ ] Add Impeccable Freight photos as they become available.

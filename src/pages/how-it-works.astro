@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero.astro';
 import ImgPh from '../components/ImgPh.astro';
 import CtaBand from '../components/CtaBand.astro';
 import P from '../components/P.astro';
-import { terms, ops, pricing } from '../config';
+import { terms, ops, pricing, show, isPlaceholder } from '../config';
 const crumbs = [{ href: '/how-it-works/', label: 'How it works' }];
 const timeline = [
   { t: 'Request', d: 'Tell us the route, vehicle and timing in our five-step form (about 90 seconds).' + (pricing.showRanges ? ' Check our seasonal ranges first if you like.' : ''), get: 'An instant confirmation and a reference number.' },
@@ -29,12 +29,12 @@ const prep = ['Wash the car so the inspection is accurate', 'Note existing chips
           </li>
         ))}
       </ol>
-      <p class="small muted">Quote response time: <P v={terms.quoteResponseTime} /> · Payment: <P v={terms.depositPolicy} /> · Quote validity: <P v={terms.quoteValidity} /></p>
+      <p class="small muted">Quote response time: <P v={terms.quoteResponseTime} /> · Payment: <P v={terms.depositPolicy} />{(show.quoteValidity || !isPlaceholder(terms.quoteValidity)) && <> · Quote validity: <P v={terms.quoteValidity} /></>}</p>
     </div>
   </section>
   <div class="camo-divider" aria-hidden="true"></div>
   <section class="section light">
-    <div class="container split">
+    <div class=`container split ${show.photos ? '' : 'solo'}`>
       <div>
         <span class="eyebrow">Broker, explained</span>
         <h2>What a transport broker does for you</h2>
@@ -47,7 +47,7 @@ const prep = ['Wash the car so the inspection is accurate', 'Note existing chips
         </ul>
         <a class="link-arrow" href={sitePath('/legal/broker-disclosure/')}>Read our broker disclosure →</a>
       </div>
-      <ImgPh label="driver and owner reviewing an inspection report" minHeight="420px" />
+      {show.photos && <ImgPh label="driver and owner reviewing an inspection report" minHeight="420px" />}
     </div>
   </section>
   <section class="section graphite">
@@ -61,13 +61,14 @@ const prep = ['Wash the car so the inspection is accurate', 'Note existing chips
         <span class="eyebrow">If something goes wrong</span>
         <h3>Clear process, documented</h3>
         <p class="muted">Any issue is noted on the Bill of Lading at delivery, with photos. Claims are filed against the carrier's cargo insurance; we provide the Bill of Lading, dispatch record and carrier details and coordinate with you and the carrier until it is resolved.</p>
-        <p class="small"><span class="ph">{ops.claimsProcess}</span></p>
+        {(show.claimsProcess || !isPlaceholder(ops.claimsProcess)) && <p class="small"><span class="ph">{ops.claimsProcess}</span></p>}
       </div>
     </div>
   </section>
   <CtaBand />
 </Base>
 <style>
+  .split.solo { grid-template-columns: 1fr; max-width: 52rem; }
   .timeline { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0; }
   .timeline li { display: grid; grid-template-columns: 80px 1fr; gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--smoke-dark); }
   .timeline .num { font: 500 2.4rem/1 var(--serif); color: var(--gold); }

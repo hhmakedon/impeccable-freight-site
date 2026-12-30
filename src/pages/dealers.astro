@@ -4,7 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ImgPh from '../components/ImgPh.astro';
-import { contact, ops } from '../config';
+import { contact, ops, show } from '../config';
 const crumbs = [{ href: '/dealers/', label: 'Dealers' }];
 const props = [
   { icon: 'route', t: 'Recurring lanes', d: 'Set up your regular routes once; we keep carriers lined up.' },
@@ -19,7 +19,7 @@ const props = [
   <PageHero eyebrow="For the trade" title="An enclosed transport partner for high-line dealers" lead="Dealer trades, customer deliveries and auction pickups, handled by one accountable contact with vetted enclosed carriers." crumbs={crumbs} />
   <section class="section dark camo-dark">
     <div class="container grid g3">
-      {props.map((p) => (<div class="card card-camo"><Icon name={p.icon} /><h3>{p.t}</h3><p class="muted">{p.d.startsWith('[') ? <span class="ph">{p.d}</span> : p.d}</p></div>))}
+      {props.filter((p) => show.dealerTerms || !p.d.startsWith('[')).map((p) => (<div class="card card-camo"><Icon name={p.icon} /><h3>{p.t}</h3><p class="muted">{p.d.startsWith('[') ? <span class="ph">{p.d}</span> : p.d}</p></div>))}
     </div>
   </section>
   <div class="camo-divider" aria-hidden="true"></div>
@@ -29,7 +29,7 @@ const props = [
         <span class="eyebrow">Open an account</span>
         <h2>Tell us about your volume</h2>
         <p>We will follow up to set up lanes, contacts and billing. Prefer to talk? Call <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a> or <a href={`tel:${contact.secondaryPhoneHref}`}>{contact.secondaryPhone}</a>.</p>
-        <ImgPh label="enclosed trailer at a dealership loading bay" minHeight="300px" />
+        {show.photos && <ImgPh label="enclosed trailer at a dealership loading bay" minHeight="300px" />}
       </div>
       <div>
         <form id="dealer-form" class="card card-camo" novalidate>
@@ -44,7 +44,7 @@ const props = [
           <div class="field"><label for="d-notes">Notes</label><textarea id="d-notes" name="notes" rows="2"></textarea></div>
           <p class="err" role="alert"></p>
           <button class="btn btn-gold" type="submit" style="width:100%">Request a dealer account</button>
-          <p class="small muted ok" hidden style="margin-top:1rem">Thank you. We will be in touch shortly. <span class="ph">{ops.previewDealerNotice}</span></p>
+          <p class="small muted ok" hidden style="margin-top:1rem">Saved on this device. To reach us, email <a href={`mailto:${contact.email}`}>{contact.email}</a>. {show.formPreviewNotices && <span class="ph">{ops.previewDealerNotice}</span>}</p>
         </form>
       </div>
     </div>
@@ -69,3 +69,7 @@ const props = [
     (f.querySelector('.ok') as HTMLElement).hidden = false;
   });
 </script>
+
+<style>
+  .split.solo { grid-template-columns: 1fr; }
+</style>

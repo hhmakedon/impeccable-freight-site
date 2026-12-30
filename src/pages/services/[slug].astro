@@ -9,7 +9,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import PriceFactors from '../../components/PriceFactors.astro';
 import { services } from '../../data/services';
 import { routes } from '../../data/routes';
-import { site, pricing } from '../../config';
+import { site, pricing, show } from '../../config';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
@@ -27,12 +27,12 @@ const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
 <Base title={s.title} description={s.metaDescription} crumbs={crumbs} schema={[serviceSchema]}>
   <PageHero eyebrow={s.eyebrow} title={s.h1} lead={s.intro} crumbs={crumbs} />
   <section class="section dark camo-dark">
-    <div class="container split">
+    <div class=`container split ${show.photos ? '' : 'solo'}`>
       <div>
         <span class="eyebrow">Who it is for</span>
         <ul class="checklist">{s.whoFor.map((w) => <li>{w}</li>)}</ul>
       </div>
-      <ImgPh label={s.photo} minHeight="380px" />
+      {show.photos && <ImgPh label={s.photo} minHeight="380px" />}
     </div>
   </section>
   <div class="camo-divider" aria-hidden="true"></div>
@@ -44,7 +44,7 @@ const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
         <ul class="checklist">{s.included.map((w) => <li>{w}</li>)}</ul>
       </div>
       <div class="grid" style="gap:1rem">
-        {s.details.map((d) => (<div class="card card-camo"><h3>{d.title}</h3><p>{d.body.split(/(\[[^\]]+\])/).map((p) => p.startsWith('[') ? <span class="ph">{p}</span> : p)}</p></div>))}
+        {s.details.map((d) => (<div class="card card-camo"><h3>{d.title}</h3><p>{d.body.split(/(\[[^\]]+\])/).map((p) => p.startsWith('[') ? (show.dealerTerms ? <span class="ph">{p}</span> : '') : p)}</p></div>))}
       </div>
     </div>
   </section>
@@ -84,6 +84,7 @@ const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
   <CtaBand />
 </Base>
 <style>
+  .split.solo { grid-template-columns: 1fr; max-width: 52rem; }
   .plain { list-style: none; padding: 0; margin: 0; }
   .plain li { padding: .45rem 0; border-bottom: 1px solid var(--smoke-dark); }
   .plain a { text-decoration: none; }

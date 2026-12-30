@@ -18,6 +18,49 @@ import { brokerRegistration, phoneNumbers } from './company-details';
  * ===================================================================
  */
 
+
+/**
+ * VISIBILITY FLAGS (cleanup of Dec 29, 2026).
+ * false = hidden. To restore an item, fill in its real value in this file and set its flag to true.
+ */
+export const show = {
+  /** Photo placeholder blocks (ImgPh) and the home hero photo label. */
+  photos: false,
+  /** Home "Gallery / Recent moves" section (three photo placeholders). */
+  gallery: false,
+  /** Testimonial cards on Home and Why Impeccable. */
+  testimonials: false,
+  /** Reviews summary line on Home and Why Impeccable. */
+  reviews: false,
+  /** Founder note paragraphs on About and Why Impeccable (Christopher's name stays). */
+  founderNote: false,
+  /** "Team experience" line on About. */
+  teamExperience: false,
+  /** BMC-84 bond amount (credential strip, footer, Why Impeccable, broker disclosure). */
+  bond: false,
+  /** Contingent cargo coverage (Why Impeccable, broker disclosure). */
+  contingentCargo: false,
+  /** Minimum partner cargo limit line on Why Impeccable. */
+  minPartnerCargoLimit: false,
+  /** Quote validity period (How it works, Pricing, Terms). */
+  quoteValidity: false,
+  /** "Ranges last updated" date under price tables (only relevant when pricing.showRanges is true). */
+  rangesAsOf: false,
+  /** Dealer "Invoicing" card on the Dealers page and the dealer-terms clause on the dealer service page. */
+  dealerTerms: false,
+  /** Claims process details line on How it works. */
+  claimsProcess: false,
+  /** Detailed setup notes on the contact and dealer forms. */
+  formPreviewNotices: false,
+  /** "DRAFT TEMPLATE ... legal review" notice on the legal pages. */
+  legalDraftNotice: false,
+  /** "Effective: [EFFECTIVE DATE]" line on the legal pages. */
+  legalEffectiveDate: false,
+  /** Bracketed legal clauses (analytics, service providers, SMS language, retention, state privacy,
+   *  guaranteed terms, claims deadlines, liability, counsel note, TCPA consent). */
+  legalPlaceholders: false,
+};
+
 export const site = {
   name: 'Impeccable Freight',
   legalName: 'Impeccable Freight LLC',

@@ -1,7 +1,7 @@
 ---
 import { sitePath } from '../urls';
 import P from './P.astro';
-import { site, contact, credentials } from '../config';
+import { site, contact, credentials, show, isPlaceholder } from '../config';
 import { services } from '../data/nav';
 import { routes } from '../data/routes';
 const year = new Date().getFullYear();
@@ -41,7 +41,8 @@ const year = new Date().getFullYear();
     </div>
     <div class="ft-legal">
       <p class="small">
-        <span class="mono">MC</span> <P v={credentials.brokerMC} /> · <span class="mono">USDOT</span> <P v={credentials.brokerUSDOT} /> · <span class="mono">Broker authority</span> <a href={credentials.brokerAuthorityUrl}>{credentials.brokerAuthorityStatus}</a> · <span class="mono">Bond</span> <P v={credentials.bond} />
+        <span class="mono">MC</span> <P v={credentials.brokerMC} /> · <span class="mono">USDOT</span> <P v={credentials.brokerUSDOT} /> · <span class="mono">Broker authority</span> <a href={credentials.brokerAuthorityUrl}>{credentials.brokerAuthorityStatus}</a>
+        {(show.bond || !isPlaceholder(credentials.bond)) && <> · <span class="mono">Bond</span> <P v={credentials.bond} /></>}
       </p>
       <p class="small muted">See our <a href={sitePath('/legal/broker-disclosure/')}>broker disclosure</a>.</p>
       <p class="small muted">© {year} <P v={site.legalName} /> · <a href={sitePath('/legal/privacy/')}>Privacy</a> · <a href={sitePath('/legal/terms/')}>Terms</a> · <a href={sitePath('/legal/broker-disclosure/')}>Broker disclosure</a> · <a href={sitePath('/sitemap.xml')}>Sitemap</a></p>

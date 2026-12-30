@@ -1,4 +1,4 @@
-import { ops } from '../config';
+import { ops, show } from '../config';
 export interface Service {
   slug: string; title: string; h1: string; metaDescription: string; eyebrow: string;
   intro: string; whoFor: string[]; included: string[]; details: { title: string; body: string }[];
@@ -112,7 +112,7 @@ export const services: Service[] = [
     details: [
       { title: 'Auction pickups', body: 'Share the lot number, release and gate-pass details, and we coordinate the pickup with the auction and the carrier.' },
       { title: 'Customer deliveries', body: 'Enclosed delivery to your buyer\'s home or office, with photos at handoff.' },
-      { title: 'Account terms', body: `Recurring-volume and invoicing options are available: ${ops.dealerTerms}.` },
+      { title: 'Account terms', body: show.dealerTerms ? `Recurring-volume and invoicing options are available: ${ops.dealerTerms}.` : 'Recurring-volume and invoicing options are available.' },
     ],
     factors: ['Volume and frequency', 'Lanes', 'Single or multi-car loads', 'Timing'],
     faqs: [

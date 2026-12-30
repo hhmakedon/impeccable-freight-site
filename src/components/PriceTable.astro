@@ -2,7 +2,7 @@
 import { sitePath } from '../urls';
 // Season-aware price-range table driven entirely by `pricing` in src/config.ts.
 // If pricing.showRanges is false, shows the fallback message instead of numbers.
-import { pricing, isPlaceholder } from '../config';
+import { pricing, isPlaceholder, show } from '../config';
 import { routes } from '../data/routes';
 interface Props { routes?: string[]; showRouteColumn?: boolean; compact?: boolean }
 const { routes: only, showRouteColumn = true, compact = false } = Astro.props;
@@ -35,7 +35,7 @@ const cell = (v?: string) => v ?? '[$X–$Y]';
           </tbody>
         </table>
       </div>
-      <p class="pt-note"><strong>{pricing.note}</strong> <span class="ph">{pricing.rangesAsOf}</span></p>
+      <p class="pt-note"><strong>{pricing.note}</strong> {show.rangesAsOf && !isPlaceholder(pricing.rangesAsOf) && <span>{pricing.rangesAsOf}</span>}</p>
     </>
   ) : (
     <p class="pt-fallback">{pricing.fallback} <a class="link-arrow" href={sitePath('/quote/')}>Get my firm quote →</a></p>

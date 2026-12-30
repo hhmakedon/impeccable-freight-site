@@ -6,5 +6,5 @@ interface Props { v: string; href?: string }
 const { v, href } = Astro.props;
 const ph = isPlaceholder(v);
 ---
-{ph ? <span class="ph" title="Placeholder: fill in src/config.ts">{v || '[MISSING]'}</span>
+{ph ? null
     : href ? <a href={href}>{v}</a> : <Fragment>{v}</Fragment>}

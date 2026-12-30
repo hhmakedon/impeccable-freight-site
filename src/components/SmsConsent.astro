@@ -1,0 +1,18 @@
+---
+import { sitePath } from '../urls';
+
+interface Props { id: string; compact?: boolean }
+const { id, compact = false } = Astro.props;
+---
+<div class={`sms-consent ${compact ? 'compact' : ''}`}>
+  <input type="checkbox" id={id} name={compact ? undefined : 'sms_consent'} value="yes" />
+  <label for={id}>I agree to receive text messages from Impeccable Freight LLC about my quote and transport, at the phone number provided. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. <a href={sitePath('/legal/privacy/')}>Privacy Policy</a> and <a href={sitePath('/legal/terms/')}>Terms</a>.</label>
+</div>
+<style>
+  .sms-consent { display: grid; grid-template-columns: 20px 1fr; gap: .65rem; align-items: start; margin: 1rem 0 .25rem; text-align: left; }
+  .sms-consent input[type='checkbox'] { width: 18px; height: 18px; min-height: 0; margin: .15rem 0 0; padding: 0; accent-color: #a8874a; cursor: pointer; }
+  .sms-consent label { font-size: .8rem; line-height: 1.5; color: #5b5f66; cursor: pointer; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .sms-consent.compact label { color: var(--steel-light, #b8bcc4); font-size: .76rem; }
+  .sms-consent a { text-decoration: underline; }
+  @media (max-width: 560px) { .sms-consent { gap: .55rem; } .sms-consent label { font-size: .76rem; } }
+</style>

@@ -6,7 +6,7 @@ import CtaBand from '../components/CtaBand.astro';
 import PriceTable from '../components/PriceTable.astro';
 import PriceFactors from '../components/PriceFactors.astro';
 import P from '../components/P.astro';
-import { pricing, terms } from '../config';
+import { pricing, terms, show, isPlaceholder } from '../config';
 const crumbs = [{ href: '/pricing/', label: 'Pricing' }];
 ---
 <Base title="Pricing" description={pricing.showRanges ? "Seasonal price ranges for enclosed exotic car transport from Chicago, plus what affects your price. Your firm, all-in quote follows the form." : "What affects the price of enclosed exotic car transport from Chicago. Your firm, all-in quote follows the form."} crumbs={crumbs}>
@@ -52,7 +52,7 @@ const crumbs = [{ href: '/pricing/', label: 'Pricing' }];
             {pricing.addOns.map((a) => <tr><th scope="row">{a.name}</th><td><span class="ph">{a.price}</span></td></tr>)}
           </tbody></table></div>
         ) : (<p>{pricing.fallback}</p>)}
-        <p class="small muted" style="margin-top:1.5rem">Payment: <P v={terms.depositPolicy} /><br />Quote validity: <P v={terms.quoteValidity} /><br />Accepted payment: <P v={terms.paymentMethods} /><br />Cancellation: <P v={terms.cancellationPolicy} /></p>
+        <p class="small muted" style="margin-top:1.5rem">Payment: <P v={terms.depositPolicy} />{(show.quoteValidity || !isPlaceholder(terms.quoteValidity)) && <><br />Quote validity: <P v={terms.quoteValidity} /></>}<br />Accepted payment: <P v={terms.paymentMethods} /><br />Cancellation: <P v={terms.cancellationPolicy} /></p>
       </div>
     </div>
   </section>

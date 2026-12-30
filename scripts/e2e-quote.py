@@ -65,6 +65,10 @@ async def run(viewport, tag, mobile=False):
         await pg.wait_for_timeout(300)
         await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(200)
         await pg.screenshot(path=f"{OUT}/quote-summary-{tag}.png", full_page=True)
+        sms = pg.locator("#quote-sms-consent")
+        assert not await sms.is_checked()
+        if not mobile:
+            await sms.check()
         await pg.click("#submit")
         await pg.wait_for_url("**/quote/thank-you/**", timeout=8000)
         await pg.wait_for_load_state("networkidle"); await pg.wait_for_timeout(400)
@@ -80,13 +84,15 @@ async def run(viewport, tag, mobile=False):
         }
         for field, value in expected.items():
             assert submitted[0].get(field) == value, f"Incorrect value for {field}"
+        assert submitted[0].get("sms_consent") == (None if mobile else ["yes"])
         assert await pg.evaluate("localStorage.getItem('impeccable_leads')") is None
         assert await pg.get_by_role("heading", name="Request received.").is_visible()
         thanks = "/quote/thank-you" in pg.url
         await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(200)
         await pg.screenshot(path=f"{OUT}/quote-thankyou-{tag}.png", full_page=True)
         # URL prefill from QuickQuote
-        await pg.goto(BASE + "/quote/?from=60601&to=85251&type=single"); await pg.wait_for_load_state("networkidle"); await pg.wait_for_timeout(300)
+        await pg.goto(BASE + "/quote/?from=60601&to=85251&type=single&sms_consent=yes"); await pg.wait_for_load_state("networkidle"); await pg.wait_for_timeout(300)
+        assert not await pg.locator("#quote-sms-consent").is_checked()
         step = await visible_step(pg)
         prefill_ok = await pg.evaluate("""() => {
           const z = document.querySelector('#pickup_zip')?.value === '60601'
@@ -94,6 +100,13 @@ async def run(viewport, tag, mobile=False):
           const t = document.querySelector('input[name=transport_type][value=Enclosed]')?.checked;
           return z && t;
         }""")
+        await pg.goto(BASE + "/")
+        await pg.fill("#qq-from", "60601")
+        await pg.fill("#qq-to", "85251")
+        await pg.locator("#qq-sms-consent").check()
+        await pg.locator(".qq button[type=submit]").click()
+        await pg.wait_for_url("**/quote/?from=60601&to=85251")
+        assert await pg.locator("#quote-sms-consent").is_checked()
         # mobile nav
         navok = None
         if mobile:

@@ -9,7 +9,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import CredentialStrip from '../../components/CredentialStrip.astro';
 import { routes } from '../../data/routes';
-import { site, contact, pricing } from '../../config';
+import { site, contact, pricing, show } from '../../config';
 const crumbs = [{ href: '/locations/chicago-exotic-car-transport/', label: 'Chicago' }];
 const areas = ['Oak Brook', 'Hinsdale', 'Naperville', 'Wheaton', 'Downers Grove', 'Schaumburg', 'Barrington', 'Lake Forest', 'Highland Park', 'Winnetka', 'Glencoe', 'Gold Coast', 'Lincoln Park', 'River North', 'St. Charles'];
 const schema = {
@@ -65,14 +65,14 @@ const faqs = [
     </div>
   </section>
   <section class="section dark">
-    <div class="container split rev">
+    <div class=`container split rev ${show.photos ? '' : 'solo'}`>
       <div>
         <span class="eyebrow">Local, accountable</span>
         <h2>One specialist, in Chicago</h2>
         <p class="lead">You deal with one person from quote to delivery, someone who knows the Chicago market and the lanes that matter to it.</p>
         <a class="link-arrow" href={sitePath('/why-impeccable/')}>How we vet every carrier →</a>
       </div>
-      <ImgPh label="covered exotic in a Chicago suburban driveway at dusk" minHeight="360px" />
+      {show.photos && <ImgPh label="covered exotic in a Chicago suburban driveway at dusk" minHeight="360px" />}
     </div>
   </section>
   <section class="section graphite">
@@ -85,6 +85,7 @@ const faqs = [
   <CtaBand title="Shipping from Chicago? Start here." />
 </Base>
 <style>
+  .split.solo { grid-template-columns: 1fr; max-width: 52rem; }
   .areas { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .areas li { border: 1px solid #d6d0c4; background: #fff; padding: .45rem .9rem; border-radius: 999px; font-size: .9rem; }
 </style>

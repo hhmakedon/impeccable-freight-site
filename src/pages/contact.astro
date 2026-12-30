@@ -3,7 +3,8 @@ import { sitePath } from '../urls';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import P from '../components/P.astro';
-import { contact, ops } from '../config';
+import { contact, ops, show } from '../config';
+import SmsConsent from '../components/SmsConsent.astro';
 const crumbs = [{ href: '/contact/', label: 'Contact' }];
 ---
 <Base title="Contact" description={`Contact Impeccable Freight: call ${contact.phone} or ${contact.secondaryPhone}, or send a message. Enclosed exotic, luxury and collector car transport.`} crumbs={crumbs}>
@@ -30,9 +31,10 @@ const crumbs = [{ href: '/contact/', label: 'Contact' }];
         <div class="field"><label for="c-email">Email *</label><input id="c-email" type="email" name="email" autocomplete="email" required /></div>
         <div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" autocomplete="tel" /></div>
         <div class="field"><label for="c-msg">Message *</label><textarea id="c-msg" name="message" rows="5" required></textarea></div>
+        <SmsConsent id="contact-sms-consent" />
         <p class="err" role="alert"></p>
         <button class="btn btn-gold" type="submit" style="width:100%">Send message</button>
-        <p class="small muted ok" hidden style="margin-top:1rem">Thank you. We will reply shortly. <span class="ph">{ops.previewContactNotice}</span></p>
+        <p class="small muted ok" hidden style="margin-top:1rem">Saved on this device. To reach us, email <a href={`mailto:${contact.email}`}>{contact.email}</a>. {show.formPreviewNotices && <span class="ph">{ops.previewContactNotice}</span>}</p>
       </form>
     </div>
   </section>

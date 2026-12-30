@@ -35,7 +35,7 @@ Use `PUBLIC_SITE_URL` to change the address used for canonical URLs and internal
 
 ## Where things live
 
-- `src/config.ts`: **the single source of every placeholder** (credentials, contact, pricing ranges, terms, legal text flags, lead destination). Any value in `[BRACKETS]` renders on the site as a visible dashed-gold placeholder.
+- `src/config.ts`: business copy, placeholder values, and `show` flags that control when draft sections and optional fields appear.
 - `src/company-details.ts`: the phone numbers and federal registration fields.
 - `src/data/`: services, Chicago routes, FAQs, navigation, sitemap page list.
 - `src/pages/`: page templates; `sitemap.xml.ts`, `robots.txt.ts` and `llms.txt.ts` generate those files.

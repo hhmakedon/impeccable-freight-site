@@ -9,7 +9,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import PriceTable from '../../components/PriceTable.astro';
 import PriceFactors from '../../components/PriceFactors.astro';
 import { routes } from '../../data/routes';
-import { site, pricing, ops, isPlaceholder } from '../../config';
+import { site, pricing, ops, isPlaceholder, show } from '../../config';
 
 export function getStaticPaths() {
   return routes.map((r) => ({ params: { slug: r.slug }, props: { r } }));
@@ -53,13 +53,13 @@ const others = routes.filter((x) => x.slug !== r.slug);
     </div>
   </section>
   <section class="section graphite">
-    <div class="container split rev">
+    <div class=`container split rev ${show.photos ? '' : 'solo'}`>
       <div>
         <span class="eyebrow">Route notes</span>
         <h2>Planning a {r.dest} delivery</h2>
         <ul class="checklist">{r.notes.map((n) => <li>{n}</li>)}</ul>
       </div>
-      <ImgPh label={r.photo} minHeight="360px" />
+      {show.photos && <ImgPh label={r.photo} minHeight="360px" />}
     </div>
   </section>
   <section class="section dark">
@@ -78,6 +78,7 @@ const others = routes.filter((x) => x.slug !== r.slug);
   <CtaBand title={`Ship your car to ${r.dest}, enclosed.`} />
 </Base>
 <style>
+  .split.solo { grid-template-columns: 1fr; max-width: 52rem; }
   .facts { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
   .facts li { display: grid; gap: .15rem; border-left: 1px solid var(--gold); padding-left: 1rem; }
   .facts span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); }

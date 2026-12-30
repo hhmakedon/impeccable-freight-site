@@ -1,6 +1,7 @@
 ---
 import { sitePath } from '../urls';
 // Step 1 of the quote, embedded on Home and landing pages. Submits (GET) to /quote with prefilled ZIPs.
+import SmsConsent from './SmsConsent.astro';
 interface Props { from?: string; to?: string; type?: string; title?: string }
 const { from = '', to = '', type = '', title = 'Get your all-in price' } = Astro.props;
 ---
@@ -22,19 +23,27 @@ const { from = '', to = '', type = '', title = 'Get your all-in price' } = Astro
   {type && <input type="hidden" name="type" value={type} />}
   <p class="err qq-err" role="alert"></p>
   <button class="btn btn-gold qq-btn" type="submit">Continue →</button>
+  <SmsConsent id="qq-sms-consent" compact />
   <p class="small muted qq-note">No obligation. Contact details are asked only at the last step.</p>
 </form>
 <script>
   document.querySelectorAll<HTMLFormElement>('form.qq').forEach((f) => {
     f.addEventListener('submit', (e) => {
-      const bad = [...f.querySelectorAll<HTMLInputElement>('input[name=from],input[name=to]')].filter((i) => !/^\d{5}$/.test(i.value.trim()));
+      const zipInputs = [...f.querySelectorAll<HTMLInputElement>('input[name=from],input[name=to]')];
+      const bad = zipInputs.filter((i) => !/^\d{5}$/.test(i.value.trim()));
       f.querySelectorAll('input').forEach((i) => i.removeAttribute('aria-invalid'));
       if (bad.length) {
         e.preventDefault();
         bad.forEach((i) => i.setAttribute('aria-invalid', 'true'));
         (f.querySelector('.qq-err') as HTMLElement).textContent = 'Please enter 5-digit pickup and delivery ZIP codes.';
         bad[0].focus();
+        return;
       }
+      const smsConsent = f.querySelector<HTMLInputElement>('#qq-sms-consent');
+      try {
+        if (smsConsent?.checked) sessionStorage.setItem('impeccable_quote_sms', zipInputs.map((i) => i.value.trim()).join(':'));
+        else sessionStorage.removeItem('impeccable_quote_sms');
+      } catch { /* The visitor can still opt in on the quote form. */ }
     });
   });
 </script>

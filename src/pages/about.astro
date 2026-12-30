@@ -5,22 +5,22 @@ import PageHero from '../components/PageHero.astro';
 import ImgPh from '../components/ImgPh.astro';
 import CtaBand from '../components/CtaBand.astro';
 import P from '../components/P.astro';
-import { founder, proof, site } from '../config';
+import { founder, proof, site, show } from '../config';
 const crumbs = [{ href: '/about/', label: 'About' }];
 ---
 <Base title="About" description="Impeccable Freight is a Chicago-area broker arranging enclosed transport for exotic, luxury and collector cars with vetted enclosed carriers." crumbs={crumbs}>
   <PageHero eyebrow="About" title="A quieter, more precise way to move exceptional cars" lead="Based in Chicago, Illinois, Impeccable Freight focuses on enclosed transport for exotic, luxury and collector cars." crumbs={crumbs} />
   <section class="section dark camo-dark">
-    <div class="container split">
+    <div class=`container split ${show.photos ? '' : 'solo'}`>
       <div>
         <span class="eyebrow">Our story</span>
         <h2>Built around one standard</h2>
         <p class="lead">We started Impeccable Freight for owners and dealers who want specifics, not adjectives: exactly who is carrying the car, how it will be loaded, and what happens at every step.</p>
-        <p><span class="ph">{founder.note}</span></p>
+        {show.founderNote && <p><span class="ph">{founder.note}</span></p>}
         <p class="small muted">{founder.name}, {founder.title}</p>
-        <p class="small muted">Team experience: <P v={proof.teamExperience} /></p>
+        {show.teamExperience && <p class="small muted">Team experience: <P v={proof.teamExperience} /></p>}
       </div>
-      <ImgPh label="founder portrait" minHeight="420px" />
+      {show.photos && <ImgPh label="founder portrait" minHeight="420px" />}
     </div>
   </section>
   <div class="camo-divider" aria-hidden="true"></div>
@@ -32,15 +32,18 @@ const crumbs = [{ href: '/about/', label: 'About' }];
     </div>
   </section>
   <section class="section graphite">
-    <div class="container split rev">
+    <div class=`container split rev ${show.photos ? '' : 'solo'}`>
       <div>
         <span class="eyebrow">Where we are</span>
         <h2>Chicagoland roots, national reach</h2>
         <p class="lead">We are based in Chicago and arrange enclosed transport across the contiguous United States, with particular depth on the lanes Chicago owners use most.</p>
         <a class="link-arrow" href={sitePath('/locations/chicago-exotic-car-transport/')}>Chicago exotic car transport →</a>
       </div>
-      <ImgPh label="team photo" minHeight="340px" />
+      {show.photos && <ImgPh label="team photo" minHeight="340px" />}
     </div>
   </section>
   <CtaBand />
 </Base>
+<style>
+  .split.solo { grid-template-columns: 1fr; max-width: 52rem; }
+</style>

@@ -9,7 +9,7 @@ import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import P from '../components/P.astro';
 import PriceTable from '../components/PriceTable.astro';
-import { site, proof, terms, pricing } from '../config';
+import { site, proof, terms, pricing, show } from '../config';
 import { routes } from '../data/routes';
 import { generalFaqs } from '../data/faqs';
 
@@ -39,9 +39,9 @@ const vetting = [
 ---
 <Base title={site.name}>
   <section class="hero">
-    <div class="hero-bg" role="img" aria-label="Photo placeholder: exotic car inside an enclosed trailer at night">
+    <div class="hero-bg" aria-hidden="true">
       <div class="hero-camo" aria-hidden="true"></div>
-      <span class="hero-ph-label">[PHOTO: exotic car inside an enclosed trailer, low-key lighting]</span>
+      {show.photos && <span class="hero-ph-label">[PHOTO: exotic car inside an enclosed trailer, low-key lighting]</span>}
     </div>
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -96,7 +96,7 @@ const vetting = [
   </section>
 
   <section class="section light">
-    <div class="container split">
+    <div class=`container split ${show.photos ? '' : 'solo'}`>
       <div>
         <span class="eyebrow">How we choose carriers</span>
         <h2>We are a broker. Here is exactly how we protect your car.</h2>
@@ -104,7 +104,7 @@ const vetting = [
         <ul class="checklist">{vetting.map((v) => <li>{v}</li>)}</ul>
         <a class="link-arrow" href={sitePath('/why-impeccable/')}>Read our full vetting standard →</a>
       </div>
-      <ImgPh label="inspection tablet and soft straps on a wheel" minHeight="460px" />
+      {show.photos && <ImgPh label="inspection tablet and soft straps on a wheel" minHeight="460px" />}
     </div>
   </section>
 
@@ -137,7 +137,7 @@ const vetting = [
     </div>
   </section>
 
-  <section class="section dark">
+  {show.gallery && <section class="section dark">
     <div class="container">
       <span class="eyebrow">Recent moves</span>
       <h2>Gallery</h2>
@@ -148,23 +148,23 @@ const vetting = [
         <ImgPh label="delivery handoff at a private garage" minHeight="280px" />
       </div>
     </div>
-  </section>
+  </section>}
 
-  <section class="section light">
+  {(show.testimonials || show.reviews) && <section class="section light">
     <div class="container">
       <span class="eyebrow">Clients</span>
       <h2>What clients say</h2>
-      <p class="muted"><span class="ph">{proof.reviewsSummary}</span></p>
-      <div class="grid g3" style="margin-top:2rem">
+      {show.reviews && <p class="muted"><span class="ph">{proof.reviewsSummary}</span></p>}
+      {show.testimonials && <div class="grid g3" style="margin-top:2rem">
         {proof.testimonials.map((t) => (
           <figure class="card quote">
             <blockquote><span class="ph">{t.quote}</span></blockquote>
             <figcaption class="small"><P v={t.name} /> · <P v={t.role} /></figcaption>
           </figure>
         ))}
-      </div>
+      </div>}
     </div>
-  </section>
+  </section>}
 
   <section class="section graphite">
     <div class="container split">
@@ -212,6 +212,7 @@ const vetting = [
   .std { border-top: 1px solid var(--smoke-dark); padding-top: 1.5rem; }
   .price-card .ph { font-size: .8rem; }
   .quote blockquote { margin: 0 0 1.25rem; font: 500 1.25rem/1.5 var(--serif); }
+  .split.solo { grid-template-columns: 1fr; max-width: 52rem; }
   .route-list { list-style: none; padding: 0; margin: 0; }
   .route-list a { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--smoke-dark); text-decoration: none; font: 500 1.3rem/1.2 var(--serif); }
   .route-list a:hover { color: var(--gold); }

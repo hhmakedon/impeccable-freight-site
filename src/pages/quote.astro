@@ -2,7 +2,8 @@
 import { sitePath } from '../urls';
 import Base from '../layouts/Base.astro';
 import P from '../components/P.astro';
-import { contact, terms, leads, pricing, legal } from '../config';
+import { contact, terms, leads, pricing, legal, show } from '../config';
+import SmsConsent from '../components/SmsConsent.astro';
 
 const year = new Date().getFullYear();
 const years = Array.from({ length: year + 2 - 1900 }, (_, i) => year + 1 - i);
@@ -85,7 +86,8 @@ const otherMakes = ['Acura', 'Alfa Romeo', 'Audi', 'BMW', 'Cadillac', 'Chevrolet
               <div class="field"><label for="phone">Mobile *</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 555-5555" data-rule="phone" /><p class="err"></p></div>
             </div>
             <div class="field"><label for="message">Notes (optional)</label><textarea id="message" name="message" rows="3" placeholder="Pickup window, access notes, or anything else we should know"></textarea></div>
-            <p class="small muted consent-text">By submitting, you agree that Impeccable Freight may contact you by phone, text or email about this quote. Message and data rates may apply. Reply STOP to opt out of texts. See our <a href={sitePath('/legal/privacy/')}>Privacy Policy</a> and <a href={sitePath('/legal/terms/')}>Terms</a>. <span class="ph">{legal.tcpaConsent}</span></p>
+            <p class="small muted consent-text">By submitting, you agree that Impeccable Freight may contact you by phone or email about this quote. Text messages are optional. See our <a href={sitePath('/legal/privacy/')}>Privacy Policy</a> and <a href={sitePath('/legal/terms/')}>Terms</a>. {show.legalPlaceholders && <span class="ph">{legal.tcpaConsent}</span>}</p>
+            <SmsConsent id="quote-sms-consent" />
           </fieldset>
 
           <div class="nav-row">
@@ -222,13 +224,19 @@ const otherMakes = ['Acura', 'Alfa Romeo', 'Audi', 'BMW', 'Cadillac', 'Chevrolet
 
   // ---------- prefill from URL (QuickQuote still uses from/to query params) ----------
   const qs = new URLSearchParams(location.search);
-  const from = qs.get('pickup_zip') || qs.get('from');
-  const to = qs.get('delivery_zip') || qs.get('to');
+  const from = (qs.get('pickup_zip') || qs.get('from') || '').trim();
+  const to = (qs.get('delivery_zip') || qs.get('to') || '').trim();
   if (from && /^\d{5}$/.test(from)) (document.getElementById('pickup_zip') as HTMLInputElement).value = from;
   if (to && /^\d{5}$/.test(to)) (document.getElementById('delivery_zip') as HTMLInputElement).value = to;
   const typeMap: Record<string, string> = { enclosed: 'Enclosed', open: 'Open', single: 'Enclosed', shared: 'Enclosed' };
   const t = (qs.get('type') || '').toLowerCase();
   if (t && typeMap[t]) (form.querySelector(`input[name=transport_type][value="${typeMap[t]}"]`) as HTMLInputElement).checked = true;
+  const smsConsent = form.querySelector<HTMLInputElement>('#quote-sms-consent')!;
+  try {
+    const optIn = sessionStorage.getItem('impeccable_quote_sms');
+    sessionStorage.removeItem('impeccable_quote_sms');
+    if (optIn && optIn === `${from}:${to}`) smsConsent.checked = true;
+  } catch { /* Consent stays optional when browser storage is unavailable. */ }
   if (from && to && /^\d{5}$/.test(from) && /^\d{5}$/.test(to)) show(2); else show(1);
   updateSummary();
 

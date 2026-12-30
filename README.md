@@ -27,9 +27,9 @@ python scripts/e2e-quote.py   # writes PNGs to ../site-screenshots/
 
 The [GitHub Pages preview](https://hhmakedon.github.io/impeccable-freight-site/) rebuilds when changes are pushed to `main`. The workflow passes the Pages URL to Astro as `PUBLIC_SITE_URL` so links and assets work under the repository path.
 
-The public URL opens the [Chicago website](https://hhmakedon.github.io/impeccable-freight-site/site1/). Existing unnumbered page URLs forward to the same pages under `/site1/`.
+The [Chicago website](https://hhmakedon.github.io/impeccable-freight-site/) is served directly at the repository address.
 
-Use `PUBLIC_SITE_URL` to change the preview host. The build defaults to `http://localhost:4321/`. Before using a custom domain as the production site, fill in the applicable company and legal placeholders and activate the lead forms.
+Use `PUBLIC_SITE_URL` to change the address used for canonical URLs and internal links. Without it, Astro uses the domain in `src/config.ts`. Before using a custom domain as the production site, fill in the applicable company and legal placeholders and activate the lead forms.
 
 ## Where things live
 

@@ -12,11 +12,7 @@ const year = new Date().getFullYear();
       <div>
         <a href={sitePath('/')} class="ft-wm"><span>IMPECCABLE</span><small>FREIGHT</small></a>
         <p class="muted small" style="margin-top:1rem;max-width:22rem">{site.tagline} Enclosed transport for exotic, luxury and collector cars, arranged with vetted enclosed carriers.</p>
-        <p class="small">
-          <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a><br />
-          <a href={`tel:${contact.secondaryPhoneHref}`}>{contact.secondaryPhone}</a><br />
-          <P v={contact.email} />
-        </p>
+        <p class="small"><a href={`tel:${contact.phoneHref}`}>{contact.phone}</a><br /><a href={`tel:${contact.secondaryPhoneHref}`}>{contact.secondaryPhone}</a><br /><P v={contact.email} /></p>
         <p class="small muted">{contact.serviceAreaNote}</p>
       </div>
       <div>
@@ -47,7 +43,7 @@ const year = new Date().getFullYear();
       <p class="small">
         <span class="mono">MC</span> <P v={credentials.brokerMC} /> · <span class="mono">USDOT</span> <P v={credentials.brokerUSDOT} /> · <span class="mono">Broker authority</span> <a href={credentials.brokerAuthorityUrl}>{credentials.brokerAuthorityStatus}</a> · <span class="mono">Bond</span> <P v={credentials.bond} />
       </p>
-      <p class="small muted">See our <a href={sitePath('/legal/broker-disclosure/')}>broker disclosure</a> for credentials and carrier selection standards.</p>
+      <p class="small muted">See our <a href={sitePath('/legal/broker-disclosure/')}>broker disclosure</a>.</p>
       <p class="small muted">© {year} <P v={site.legalName} /> · <a href={sitePath('/legal/privacy/')}>Privacy</a> · <a href={sitePath('/legal/terms/')}>Terms</a> · <a href={sitePath('/legal/broker-disclosure/')}>Broker disclosure</a> · <a href={sitePath('/sitemap.xml')}>Sitemap</a></p>
     </div>
   </div>

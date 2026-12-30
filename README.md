@@ -27,27 +27,18 @@ python scripts/e2e-quote.py   # writes PNGs to ../site-screenshots/
 
 The [GitHub Pages preview](https://hhmakedon.github.io/impeccable-freight-site/) rebuilds when changes are pushed to `main`. The workflow passes the Pages URL to Astro as `PUBLIC_SITE_URL` so links and assets work under the repository path.
 
-The original URL opens **Site 1**. The comparison bar opens the matching page in each design.
+The public URL opens the [Chicago website](https://hhmakedon.github.io/impeccable-freight-site/site1/). Existing unnumbered page URLs forward to the same pages under `/site1/`.
 
-| Design | Preview | Source |
-| --- | --- | --- |
-| Site 1 · Photo-led | [Site 1](https://hhmakedon.github.io/impeccable-freight-site/site1/) | `src/` and `public/` |
-| Site 2 · Dark | [Site 2](https://hhmakedon.github.io/impeccable-freight-site/site2/) | `variants/site2/` |
-| Site 3 · Light | [Site 3](https://hhmakedon.github.io/impeccable-freight-site/site3/) | `variants/site2/` with `variants/site2/src/styles/light.css` |
-
-The supplied static export matched the supplied Astro project. Sites 2 and 3 share that source. Use `npm run build` and `npm run preview` to compare all three locally.
-
-Use `PUBLIC_SITE_URL` for another preview host. The comparison build defaults to `http://localhost:4321/`. Before using a custom domain as the production site, fill in the applicable company and legal placeholders and activate the lead forms.
+Use `PUBLIC_SITE_URL` to change the preview host. The build defaults to `http://localhost:4321/`. Before using a custom domain as the production site, fill in the applicable company and legal placeholders and activate the lead forms.
 
 ## Where things live
 
 - `src/config.ts`: **the single source of every placeholder** (credentials, contact, pricing ranges, terms, legal text flags, lead destination). Any value in `[BRACKETS]` renders on the site as a visible dashed-gold placeholder.
-- `src/company-details.ts`: the phone numbers and federal registration fields shared by all three previews.
+- `src/company-details.ts`: the phone numbers and federal registration fields.
 - `src/data/`: services, Chicago routes, FAQs, navigation, sitemap page list.
 - `src/pages/`: page templates; `sitemap.xml.ts`, `robots.txt.ts` and `llms.txt.ts` generate those files.
 - `src/styles/global.css`: palette (Obsidian, Graphite, Porcelain, Champagne Gold `#C8A96A`), type (Cormorant Garamond and Inter), camo texture utilities.
 - `public/patterns/`: the camo signature texture (full-tone, overlay and pale variants, 600px seamless tiles). The master tile is `../brand/camo-tile.svg`.
-- `public/illustrations/` contains original AI-generated transport illustrations in WebP format.
 - `scripts/gen-camo.py`: regenerates all camo tiles. Edit the colors, `TARGET` shares, seed or scale, then run `python scripts/gen-camo.py` (needs numpy and scikit-image).
 - `public/og-image.png`: social share image (1200×630), rendered from `scripts/og.html`.
 

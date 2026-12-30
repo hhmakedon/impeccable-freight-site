@@ -1,7 +1,6 @@
-import type { TransportPhotoId } from './photos';
 export interface RoutePage {
   slug: string; dest: string; destFull: string; destZip?: string; miles: string;
-  h1: string; metaDescription: string; intro: string; season: string; notes: string[]; faqs: { q: string; a: string }[]; photo: TransportPhotoId;
+  h1: string; metaDescription: string; intro: string; season: string; notes: string[]; faqs: { q: string; a: string }[]; photo: string;
 }
 // Distances are approximate road miles and labeled as such on the page.
 // Transit windows and prices are PLACEHOLDERS until confirmed from real bookings.
@@ -17,7 +16,7 @@ export const routes: RoutePage[] = [
       { q: 'Can you deliver to a condo building in Miami?', a: 'Usually, yes. Share the building\'s loading rules or concierge contact and we will coordinate the handoff point.' },
       { q: 'Can I ship the car back north in spring?', a: 'Yes. Ask for a round-trip quote and we will plan both legs.' },
     ],
-    photo: 'liftgate-loading',
+    photo: 'enclosed trailer arriving at a coastal residence',
   },
   {
     slug: 'chicago-to-naples-fl-enclosed-car-transport', dest: 'Naples', destFull: 'Naples, FL', miles: '≈1,330',
@@ -30,7 +29,7 @@ export const routes: RoutePage[] = [
       { q: 'Can you deliver inside a gated community?', a: 'Yes, provided access is arranged. We send the carrier and driver details ahead so you can notify the gate.' },
       { q: 'Can two cars travel together?', a: 'Often, yes. Add both vehicles in the quote form.' },
     ],
-    photo: 'liftgate-loading',
+    photo: 'covered classic arriving at a Southwest Florida garage',
   },
   {
     slug: 'chicago-to-scottsdale-enclosed-car-transport', dest: 'Scottsdale', destFull: 'Scottsdale, AZ', miles: '≈1,750',
@@ -43,7 +42,7 @@ export const routes: RoutePage[] = [
       { q: 'Do you handle auction purchases in Scottsdale?', a: 'Yes. Include the auction name and lot number; we coordinate release and pickup.' },
       { q: 'Can you ship to Scottsdale and back after the season?', a: 'Yes. Request a round trip.' },
     ],
-    photo: 'liftgate-loading',
+    photo: 'enclosed trailer at a desert collector-car event',
   },
   {
     slug: 'chicago-to-los-angeles-enclosed-car-transport', dest: 'Los Angeles', destFull: 'Los Angeles, CA', miles: '≈2,015',
@@ -56,7 +55,7 @@ export const routes: RoutePage[] = [
       { q: 'Is single-car enclosed worth it coast to coast?', a: 'For very high-value cars, many owners choose it on long hauls. We can quote shared and single-car side by side.' },
       { q: 'Can you deliver to a hillside home?', a: 'If the street is too tight for a large trailer, we arrange a safe nearby meeting point with you in advance.' },
     ],
-    photo: 'enclosed-carrier-exterior',
+    photo: 'enclosed trailer on a long-haul western highway at dusk',
   },
   {
     slug: 'chicago-to-new-york-enclosed-car-transport', dest: 'New York', destFull: 'New York, NY', miles: '≈790',
@@ -69,7 +68,7 @@ export const routes: RoutePage[] = [
       { q: 'Can you deliver in Manhattan?', a: 'Usually to a garage or agreed location suitable for a large trailer. We coordinate the exact spot with you.' },
       { q: 'Do you serve Long Island and New Jersey?', a: 'Yes. Enter your exact destination ZIP in the quote form.' },
     ],
-    photo: 'enclosed-carrier-exterior',
+    photo: 'enclosed trailer at a city garage entrance',
   },
   {
     slug: 'chicago-to-dallas-enclosed-car-transport', dest: 'Dallas', destFull: 'Dallas, TX', miles: '≈925',
@@ -82,6 +81,6 @@ export const routes: RoutePage[] = [
       { q: 'Do you handle dealer trades to Dallas?', a: 'Yes. See our Dealers page for account options.' },
       { q: 'Can you deliver in Fort Worth too?', a: 'Yes. Enter your exact ZIP in the quote form.' },
     ],
-    photo: 'shared-trailer',
+    photo: 'enclosed trailer at a Texas dealership',
   },
 ];

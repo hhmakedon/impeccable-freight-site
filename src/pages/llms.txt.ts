@@ -8,7 +8,7 @@ export const GET: APIRoute = ({ site: base }) => {
 
 > ${site.description}
 
-${site.name} is based near Lombard, Illinois (Chicagoland) and focuses on enclosed transport for exotic, luxury and collector cars across the contiguous United States.
+${site.name} is based in Chicago, Illinois and focuses on enclosed transport for exotic, luxury and collector cars across the contiguous United States.
 
 ## Key facts
 - Service: enclosed car transport only (shared enclosed or single-car enclosed), door to door
@@ -16,7 +16,7 @@ ${site.name} is based near Lombard, Illinois (Chicagoland) and focuses on enclos
 - Before pickup the customer receives the carrier's company name, USDOT number and certificate of insurance
 - One point of contact from quote to delivery; photo inspection at pickup and delivery
 - Pricing: ${pricing.note} Peak season is snowbird season (Oct–Jan southbound, spring northbound).
-- Phones: ${contact.phone}, ${contact.secondaryPhone}
+- Phone: ${contact.phone} or ${contact.secondaryPhone}
 - Broker MC: ${credentials.brokerMC} · USDOT: ${credentials.brokerUSDOT} · Broker authority: ${credentials.brokerAuthorityStatus}
 - Service area: ${contact.serviceAreaNote}
 

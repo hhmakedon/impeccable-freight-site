@@ -15,6 +15,6 @@ import { site, contact, legal } from '../../config';
   <h2>Retention and security</h2>
   <p><span class="ph">{legal.retention}</span></p>
   <h2>Your choices</h2>
-  <p>To access, correct or delete your information, contact us at <P v={contact.email} /> or <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>. <span class="ph">{legal.statePrivacy}</span></p>
+  <p>To access, correct or delete your information, contact us at <P v={contact.email} /> or <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a> or <a href={`tel:${contact.secondaryPhoneHref}`}>{contact.secondaryPhone}</a>. <span class="ph">{legal.statePrivacy}</span></p>
   <p class="small">{site.name} · <P v={site.legalName} /></p>
 </Legal>

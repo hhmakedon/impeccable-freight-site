@@ -4,9 +4,8 @@ import P from '../../components/P.astro';
 import { site, credentials, contact, legal, pricing } from '../../config';
 ---
 <Legal title="Broker Disclosure" slug="broker-disclosure" description="Broker credentials and carrier selection standards for Impeccable Freight.">
-  <h2>Broker credentials</h2>
-  <p>FMCSA Motus lists MC {credentials.brokerMC} for {site.legalName} with broker authority <a href={credentials.brokerAuthorityUrl}>{credentials.brokerAuthorityStatus}</a>. The company’s USDOT number is <a href={credentials.brokerSaferUrl}>{credentials.brokerUSDOT}</a>.</p>
-  <p>Independent, FMCSA-authorized motor carriers handle vehicle pickup, transport and delivery.</p>
+  <h2>We are a broker, not a motor carrier</h2>
+  <p>FMCSA Motus lists MC {credentials.brokerMC} for {site.legalName} with broker authority <a href={credentials.brokerAuthorityUrl}>{credentials.brokerAuthorityStatus}</a>. The company’s USDOT number is <a href={credentials.brokerSaferUrl}>{credentials.brokerUSDOT}</a>. Independent, FMCSA-authorized motor carriers handle vehicle pickup, transport and delivery.</p>
   <h2>Carrier selection</h2>
   <p>Before a shipment is dispatched, we verify the assigned carrier's active operating authority and cargo insurance. Before pickup, we provide you with the carrier's company name, USDOT number and certificate of insurance.</p>
   <h2>Insurance and claims</h2>

@@ -3,13 +3,13 @@ import { sitePath } from '../urls';
 import Base from '../layouts/Base.astro';
 import QuickQuote from '../components/QuickQuote.astro';
 import CredentialStrip from '../components/CredentialStrip.astro';
-import TransportPhoto from '../components/TransportPhoto.astro';
+import ImgPh from '../components/ImgPh.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import P from '../components/P.astro';
 import PriceTable from '../components/PriceTable.astro';
-import { site, proof, terms, pricing, isPlaceholder } from '../config';
+import { site, proof, terms, pricing } from '../config';
 import { routes } from '../data/routes';
 import { generalFaqs } from '../data/faqs';
 
@@ -36,13 +36,12 @@ const vetting = [
   'Experience with exotic, luxury and collector vehicles',
   'You approve the assigned carrier before your car is touched',
 ];
-const testimonials = proof.testimonials.filter((testimonial) => !isPlaceholder(testimonial.quote));
 ---
 <Base title={site.name}>
   <section class="hero">
-    <div class="hero-bg" aria-hidden="true">
-      <img src={sitePath('/illustrations/enclosed-trailer-hero.webp')} alt="" fetchpriority="high" />
+    <div class="hero-bg" role="img" aria-label="Photo placeholder: exotic car inside an enclosed trailer at night">
       <div class="hero-camo" aria-hidden="true"></div>
+      <span class="hero-ph-label">[PHOTO: exotic car inside an enclosed trailer, low-key lighting]</span>
     </div>
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -105,7 +104,7 @@ const testimonials = proof.testimonials.filter((testimonial) => !isPlaceholder(t
         <ul class="checklist">{vetting.map((v) => <li>{v}</li>)}</ul>
         <a class="link-arrow" href={sitePath('/why-impeccable/')}>Read our full vetting standard →</a>
       </div>
-      <TransportPhoto photo="wheel-tie-down" height="460px" />
+      <ImgPh label="inspection tablet and soft straps on a wheel" minHeight="460px" />
     </div>
   </section>
 
@@ -140,37 +139,38 @@ const testimonials = proof.testimonials.filter((testimonial) => !isPlaceholder(t
 
   <section class="section dark">
     <div class="container">
-      <h2>Inside enclosed transport</h2>
-      <p class="muted">AI-generated examples of liftgate loading, shared trailer space and enclosed carrier equipment.</p>
+      <span class="eyebrow">Recent moves</span>
+      <h2>Gallery</h2>
+      <p class="muted">Real photography only. Plates blurred, owner consent on file.</p>
       <div class="grid g3" style="margin-top:2rem">
-        <TransportPhoto photo="liftgate-loading" height="280px" showCaption={false} />
-        <TransportPhoto photo="shared-trailer" height="280px" showCaption={false} />
-        <TransportPhoto photo="enclosed-carrier-exterior" height="280px" showCaption={false} />
+        <ImgPh label="liftgate lowering a supercar at dusk" minHeight="280px" />
+        <ImgPh label="enclosed trailer interior, two covered cars" minHeight="280px" />
+        <ImgPh label="delivery handoff at a private garage" minHeight="280px" />
       </div>
     </div>
   </section>
 
-  {testimonials.length > 0 && <section class="section light">
+  <section class="section light">
     <div class="container">
       <span class="eyebrow">Clients</span>
       <h2>What clients say</h2>
-      {!isPlaceholder(proof.reviewsSummary) && <p class="muted">{proof.reviewsSummary}</p>}
+      <p class="muted"><span class="ph">{proof.reviewsSummary}</span></p>
       <div class="grid g3" style="margin-top:2rem">
-        {testimonials.map((t) => (
+        {proof.testimonials.map((t) => (
           <figure class="card quote">
-            <blockquote>{t.quote}</blockquote>
+            <blockquote><span class="ph">{t.quote}</span></blockquote>
             <figcaption class="small"><P v={t.name} /> · <P v={t.role} /></figcaption>
           </figure>
         ))}
       </div>
     </div>
-  </section>}
+  </section>
 
   <section class="section graphite">
     <div class="container split">
       <div>
         <span class="eyebrow">Chicago & beyond</span>
-        <h2>Based near Lombard. Serving Chicagoland and the nation.</h2>
+        <h2>Based in Chicago. Serving Chicagoland and the nation.</h2>
         <p class="lead">From the North Shore to the western suburbs and downtown, we arrange enclosed transport to and from Chicago on the lanes exotic owners use most.</p>
         <a class="btn btn-outline" href={sitePath('/locations/chicago-exotic-car-transport/')}>Chicago exotic car transport</a>
       </div>
@@ -197,11 +197,15 @@ const testimonials = proof.testimonials.filter((testimonial) => !isPlaceholder(t
 
 <style>
   .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: calc(var(--header-h) + 3rem) 0 4rem; overflow: hidden; }
-  .hero-bg { position: absolute; inset: 0; z-index: 0; background: var(--obsidian); }
-  .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
-  .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,15,17,.95) 0%, rgba(14,15,17,.67) 43%, rgba(14,15,17,.32) 70%, rgba(14,15,17,.55) 100%); }
+  .hero-bg { position: absolute; inset: 0; z-index: 0;
+    background:
+      linear-gradient(90deg, rgba(14,15,17,.96) 0%, rgba(14,15,17,.75) 45%, rgba(14,15,17,.55) 100%),
+      radial-gradient(70% 90% at 80% 40%, rgba(200,169,106,.22), transparent 60%),
+      repeating-linear-gradient(90deg, transparent 0 120px, rgba(255,255,255,.03) 120px 121px),
+      linear-gradient(180deg, #1b1d22, #0b0c0e); }
   .hero-camo { position: absolute; inset: 0; background-image: var(--camo-overlay); background-size: var(--camo-size); opacity: .08;
     -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); mask-image: linear-gradient(90deg, transparent 0%, #000 55%); }
+  .hero-ph-label { position: absolute; right: 1.25rem; bottom: 1.25rem; font: 500 .72rem/1.4 var(--mono); color: var(--gold); border: 1px dashed rgba(200,169,106,.6); padding: .35rem .6rem; border-radius: 3px; background: rgba(14,15,17,.7); }
   .hero-grid { position: relative; z-index: 1; display: grid; gap: 3rem; align-items: center; }
   @media (min-width: 1000px) { .hero-grid { grid-template-columns: 1.2fr .8fr; } }
   .hero-btns { margin: 2rem 0 .5rem; }
@@ -212,8 +216,5 @@ const testimonials = proof.testimonials.filter((testimonial) => !isPlaceholder(t
   .route-list a { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--smoke-dark); text-decoration: none; font: 500 1.3rem/1.2 var(--serif); }
   .route-list a:hover { color: var(--gold); }
   .route-list .small { font-family: var(--sans); align-self: center; white-space: nowrap; }
-  @media (max-width: 999px) {
-    .hero { min-height: auto; }
-    .hero-bg::after { background: linear-gradient(180deg, rgba(14,15,17,.62), rgba(14,15,17,.92)); }
-  }
+  @media (max-width: 999px) { .hero { min-height: auto; } }
 </style>

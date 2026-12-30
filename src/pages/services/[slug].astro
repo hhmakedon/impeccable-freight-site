@@ -2,7 +2,7 @@
 import { sitePath } from '../../urls';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import TransportPhoto from '../../components/TransportPhoto.astro';
+import ImgPh from '../../components/ImgPh.astro';
 import QuickQuote from '../../components/QuickQuote.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -32,7 +32,7 @@ const others = services.filter((x) => x.slug !== s.slug).slice(0, 3);
         <span class="eyebrow">Who it is for</span>
         <ul class="checklist">{s.whoFor.map((w) => <li>{w}</li>)}</ul>
       </div>
-      <TransportPhoto photo={s.photo} height="380px" />
+      <ImgPh label={s.photo} minHeight="380px" />
     </div>
   </section>
   <div class="camo-divider" aria-hidden="true"></div>

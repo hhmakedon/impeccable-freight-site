@@ -2,7 +2,7 @@
 import { sitePath } from '../../urls';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import TransportPhoto from '../../components/TransportPhoto.astro';
+import ImgPh from '../../components/ImgPh.astro';
 import QuickQuote from '../../components/QuickQuote.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -59,7 +59,7 @@ const others = routes.filter((x) => x.slug !== r.slug);
         <h2>Planning a {r.dest} delivery</h2>
         <ul class="checklist">{r.notes.map((n) => <li>{n}</li>)}</ul>
       </div>
-      <TransportPhoto photo={r.photo} height="360px" />
+      <ImgPh label={r.photo} minHeight="360px" />
     </div>
   </section>
   <section class="section dark">

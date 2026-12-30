@@ -1,9 +1,8 @@
-import type { TransportPhotoId } from './photos';
 import { ops } from '../config';
 export interface Service {
   slug: string; title: string; h1: string; metaDescription: string; eyebrow: string;
   intro: string; whoFor: string[]; included: string[]; details: { title: string; body: string }[];
-  factors: string[]; faqs: { q: string; a: string }[]; photo: TransportPhotoId; quoteType?: string;
+  factors: string[]; faqs: { q: string; a: string }[]; photo: string; quoteType?: string;
 }
 
 const commonIncluded = [
@@ -35,7 +34,7 @@ export const services: Service[] = [
       { q: 'Is enclosed transport really safer than open?', a: 'Both move cars every day, but enclosed transport shields the vehicle from weather, road debris and public view for the whole trip. For high-value, low-clearance or freshly detailed cars it is the standard.' },
       { q: 'Will my car be loaded with a liftgate?', a: 'Tell us about ride height and any splitter or aero in the quote form. When a liftgate is needed, we book only carriers that have one.' },
     ],
-    photo: 'shared-trailer',
+    photo: 'enclosed trailer interior with a covered car',
   },
   {
     slug: 'single-car-enclosed',
@@ -56,7 +55,7 @@ export const services: Service[] = [
       { q: 'How is single-car different from shared enclosed?', a: 'Shared enclosed puts several vehicles in one trailer. Single-car dedicates the trailer and the schedule to your vehicle alone.' },
       { q: 'Is it worth the extra cost?', a: 'For extremely valuable, rare or time-critical cars, many owners decide it is. We will quote both options so you can compare.' },
     ],
-    photo: 'enclosed-trailer-hero',
+    photo: 'single car secured inside a dedicated enclosed trailer',
     quoteType: 'single',
   },
   {
@@ -78,7 +77,7 @@ export const services: Service[] = [
       { q: 'My car has a nose-lift system. What should I do?', a: 'Note it in the quote form. We include it in the carrier briefing so the driver uses it during loading.' },
       { q: 'Can you ship a car that is not road-registered?', a: 'Often, yes. Tell us the situation and we will confirm what paperwork the carrier needs.' },
     ],
-    photo: 'liftgate-loading',
+    photo: 'low-clearance exotic on a hydraulic liftgate',
   },
   {
     slug: 'classic-collector-car-shipping',
@@ -99,7 +98,7 @@ export const services: Service[] = [
       { q: 'Can I ship parts or accessories in the car?', a: 'Carrier cargo insurance typically covers the vehicle, not loose contents. Ask us before packing anything inside.' },
       { q: 'Do you handle multiple cars from one collection?', a: 'Yes. Add each vehicle in the quote form or contact us for a collection move.' },
     ],
-    photo: 'liftgate-loading',
+    photo: 'vintage car under a fitted cover inside an enclosed trailer',
   },
   {
     slug: 'dealer-auction-transport',
@@ -120,7 +119,7 @@ export const services: Service[] = [
       { q: 'Do you offer dealer accounts?', a: 'Yes. Apply through the Dealers page and we will set up your account details.' },
       { q: 'Can you pick up from auctions?', a: 'Yes. Include the auction name, lot number and release details in your request.' },
     ],
-    photo: 'shared-trailer',
+    photo: 'enclosed trailer loading at a dealership',
     quoteType: 'dealer',
   },
   {
@@ -141,7 +140,7 @@ export const services: Service[] = [
     faqs: [
       { q: 'Can you guarantee an arrival time?', a: 'We build schedules with buffer and confirm windows in writing. Exact guarantees depend on route and carrier, and we will be clear about what is and is not guaranteed before you book.' },
     ],
-    photo: 'liftgate-loading',
+    photo: 'car being unloaded at an event lawn at dawn',
   },
   {
     slug: 'expedited-enclosed',
@@ -160,6 +159,6 @@ export const services: Service[] = [
     faqs: [
       { q: 'How fast can you pick up?', a: 'It depends on the lane and equipment needed. Submit a quote with your earliest date and we will tell you honestly what is achievable.' },
     ],
-    photo: 'enclosed-carrier-exterior',
+    photo: 'enclosed trailer departing at night',
   },
 ];

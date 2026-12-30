@@ -35,7 +35,7 @@ export const contact = {
   email: 'quotes@impeccablefreight.com',
   hours: 'Daily 8 AM–8 PM CT',
   /** No public street address by design: schema uses service area only. */
-  serviceAreaNote: 'Based near Lombard, IL. Serving Chicagoland and the contiguous U.S.',
+  serviceAreaNote: 'Based in Chicago, Illinois. Serving Chicagoland and the contiguous U.S.',
   googleBusinessProfileUrl: '',
 };
 
@@ -129,6 +129,7 @@ export const ops = {
   dealerInvoicing: '[DEALER INVOICING / NET TERMS PLACEHOLDER]',
   claimsProcess: '[CLAIMS PROCESS DETAILS: confirm with counsel/insurer]',
   saferLinkMissing: '[FMCSA SAFER LINK, add once authority is active]',
+  previewLeadNotice: '[PREVIEW BUILD: FormSubmit is not activated yet. This request was saved only in this browser and was not sent.]',
   previewDealerNotice: '[PREVIEW: saved in this browser only; lead destination TODO]',
   previewContactNotice: '[PREVIEW: saved in this browser only; message destination TODO]',
 };

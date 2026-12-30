@@ -2,7 +2,7 @@
 import { sitePath } from '../../urls';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
-import TransportPhoto from '../../components/TransportPhoto.astro';
+import ImgPh from '../../components/ImgPh.astro';
 import QuickQuote from '../../components/QuickQuote.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -11,7 +11,7 @@ import CredentialStrip from '../../components/CredentialStrip.astro';
 import { routes } from '../../data/routes';
 import { site, contact, pricing } from '../../config';
 const crumbs = [{ href: '/locations/chicago-exotic-car-transport/', label: 'Chicago' }];
-const areas = ['Lombard', 'Oak Brook', 'Hinsdale', 'Naperville', 'Wheaton', 'Downers Grove', 'Schaumburg', 'Barrington', 'Lake Forest', 'Highland Park', 'Winnetka', 'Glencoe', 'Gold Coast', 'Lincoln Park', 'River North', 'St. Charles'];
+const areas = ['Oak Brook', 'Hinsdale', 'Naperville', 'Wheaton', 'Downers Grove', 'Schaumburg', 'Barrington', 'Lake Forest', 'Highland Park', 'Winnetka', 'Glencoe', 'Gold Coast', 'Lincoln Park', 'River North', 'St. Charles'];
 const schema = {
   '@context': 'https://schema.org', '@type': 'Service', name: 'Enclosed exotic car transport in Chicago', serviceType: 'Enclosed car transport',
   provider: { '@id': new URL(sitePath('/#business'), Astro.site).href, name: site.name, telephone: contact.phoneSchema },
@@ -26,8 +26,8 @@ const faqs = [
 ];
 ---
 <Base title="Enclosed Exotic Car Transport in Chicago" description="Enclosed exotic, luxury and collector car transport to and from Chicago and the suburbs. Vetted enclosed carriers, verified insurance, one point of contact." crumbs={crumbs} schema={[schema]}>
-  <PageHero eyebrow="Chicago & suburbs" title="Enclosed exotic car transport in Chicago" lead="Based near Lombard in DuPage County, we arrange enclosed transport for Chicagoland's exotic, luxury and collector cars, across town or across the country." crumbs={crumbs}>
-    <div class="btn-row" style="margin-top:2rem"><a class="btn btn-gold" href={sitePath('/quote/')}>Get my all-in price</a><a class="btn btn-outline" href={`tel:${contact.phoneHref}`}>Call {contact.phone}</a></div>
+  <PageHero eyebrow="Chicago & suburbs" title="Enclosed exotic car transport in Chicago" lead="Based in Chicago, we arrange enclosed transport for Chicagoland's exotic, luxury and collector cars, across town or across the country." crumbs={crumbs}>
+    <div class="btn-row" style="margin-top:2rem"><a class="btn btn-gold" href={sitePath('/quote/')}>Get my all-in price</a><a class="btn btn-outline" href={`tel:${contact.phoneHref}`}>Call {contact.phone}</a><a class="btn btn-outline" href={`tel:${contact.secondaryPhoneHref}`}>Call {contact.secondaryPhone}</a></div>
     <CredentialStrip />
   </PageHero>
   <section class="section dark camo-dark">
@@ -68,11 +68,11 @@ const faqs = [
     <div class="container split rev">
       <div>
         <span class="eyebrow">Local, accountable</span>
-        <h2>One specialist, near Lombard</h2>
+        <h2>One specialist, in Chicago</h2>
         <p class="lead">You deal with one person from quote to delivery, someone who knows the Chicago market and the lanes that matter to it.</p>
         <a class="link-arrow" href={sitePath('/why-impeccable/')}>How we vet every carrier →</a>
       </div>
-      <TransportPhoto photo="enclosed-carrier-exterior" height="360px" />
+      <ImgPh label="covered exotic in a Chicago suburban driveway at dusk" minHeight="360px" />
     </div>
   </section>
   <section class="section graphite">

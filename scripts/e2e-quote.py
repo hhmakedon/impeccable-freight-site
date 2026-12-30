@@ -19,7 +19,7 @@ async def fill_to_summary(pg):
     assert errs >= 2, f"expected validation errors on empty step 1, got {errs}"
     await pg.fill("#pickup_zip", "123"); await pg.fill("#delivery_zip", "33139"); await pg.click("#next"); await pg.wait_for_timeout(200)
     assert await pg.evaluate("document.querySelector('#pickup_zip').getAttribute('aria-invalid')") == "true", "bad ZIP accepted"
-    await pg.fill("#pickup_zip", "60148"); await pg.click("#next"); await pg.wait_for_timeout(250)
+    await pg.fill("#pickup_zip", "60601"); await pg.click("#next"); await pg.wait_for_timeout(250)
     await pg.select_option("#car_year", "2023")
     await pg.select_option("#car_make", "Ferrari")
     await pg.fill("#car_model", "296 GTB")
@@ -58,10 +58,10 @@ async def run(viewport, tag, mobile=False):
         await pg.evaluate("window.scrollTo(0,0)"); await pg.wait_for_timeout(200)
         await pg.screenshot(path=f"{OUT}/quote-thankyou-{tag}.png", full_page=True)
         # URL prefill from QuickQuote
-        await pg.goto(BASE + "/quote/?from=60148&to=85251&type=single"); await pg.wait_for_load_state("networkidle"); await pg.wait_for_timeout(300)
+        await pg.goto(BASE + "/quote/?from=60601&to=85251&type=single"); await pg.wait_for_load_state("networkidle"); await pg.wait_for_timeout(300)
         step = await visible_step(pg)
         prefill_ok = await pg.evaluate("""() => {
-          const z = document.querySelector('#pickup_zip')?.value === '60148'
+          const z = document.querySelector('#pickup_zip')?.value === '60601'
                  && document.querySelector('#delivery_zip')?.value === '85251';
           const t = document.querySelector('input[name=transport_type][value=Enclosed]')?.checked;
           return z && t;

@@ -2,7 +2,7 @@
 import { sitePath } from '../../urls';
 import Base from '../../layouts/Base.astro';
 import P from '../../components/P.astro';
-import { contact, terms, leads } from '../../config';
+import { contact, terms, leads, ops } from '../../config';
 
 const crumbs = [
   { href: '/quote/', label: 'Quote' },
@@ -14,16 +14,17 @@ const formPending = leads.formAction.includes('[');
   <section class="section light">
     <div class="container" style="max-width: 44rem">
       <div class="card card-camo thanks">
-        <span class="eyebrow">{formPending ? 'Preview request' : 'Request received'}</span>
+        <span class="eyebrow">Request received</span>
         <h1>Thank you.</h1>
-        {formPending
-          ? <p class="lead">Your request was saved in this browser. Call us to get a quote.</p>
-          : <p class="lead">A transport specialist will confirm your firm, all-in price <P v={terms.quoteResponseTime} />.</p>}
+        <p class="lead">A transport specialist will confirm your firm, all-in price <P v={terms.quoteResponseTime} />.</p>
         <div class="btn-row" style="margin-top:1.5rem">
           <a class="btn btn-gold" href={`tel:${contact.phoneHref}`}>Call now · {contact.phone}</a>
           <a class="btn btn-outline" href={`tel:${contact.secondaryPhoneHref}`}>Call {contact.secondaryPhone}</a>
           <a class="btn btn-outline" href={sitePath('/how-it-works/')}>What happens next</a>
         </div>
+        {formPending && (
+          <p class="small muted" style="margin-top:1.25rem"><span class="ph">{ops.previewLeadNotice}</span></p>
+        )}
         <p class="small muted" style="margin-top:1.25rem">{contact.serviceAreaNote}</p>
       </div>
     </div>

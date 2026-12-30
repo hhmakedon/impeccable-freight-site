@@ -2,13 +2,13 @@
 import { sitePath } from '../urls';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import TransportPhoto from '../components/TransportPhoto.astro';
+import ImgPh from '../components/ImgPh.astro';
 import CtaBand from '../components/CtaBand.astro';
 import P from '../components/P.astro';
 import { terms, ops, pricing } from '../config';
 const crumbs = [{ href: '/how-it-works/', label: 'How it works' }];
 const timeline = [
-  { t: 'Request', d: 'Share your pickup and delivery locations, vehicle and preferred timing. Include any low-clearance or access needs.' + (pricing.showRanges ? ' Check our seasonal ranges first if you like.' : ''), get: 'A confirmation after you submit.' },
+  { t: 'Request', d: 'Tell us the route, vehicle and timing in our five-step form (about 90 seconds).' + (pricing.showRanges ? ' Check our seasonal ranges first if you like.' : ''), get: 'An instant confirmation and a reference number.' },
   { t: 'Firm, all-in quote', d: 'A specialist reviews your car, lane, season and timing and confirms a firm, all-in price.', get: 'Your quote, within the response time below, with what is included.' },
   { t: 'Book & carrier assignment', d: 'Once you approve, we place your car with a vetted enclosed carrier that meets our standard for your vehicle.', get: 'The carrier\'s name, USDOT number, driver contact and certificate of insurance, before pickup.' },
   { t: 'Pickup', d: 'The driver inspects the car with you, documents its condition with photos on the Bill of Lading, and loads it with soft straps or a liftgate as needed.', get: 'A signed Bill of Lading with condition notes and photos.' },
@@ -47,7 +47,7 @@ const prep = ['Wash the car so the inspection is accurate', 'Note existing chips
         </ul>
         <a class="link-arrow" href={sitePath('/legal/broker-disclosure/')}>Read our broker disclosure →</a>
       </div>
-      <TransportPhoto photo="wheel-tie-down" height="420px" />
+      <ImgPh label="driver and owner reviewing an inspection report" minHeight="420px" />
     </div>
   </section>
   <section class="section graphite">

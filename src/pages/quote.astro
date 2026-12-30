@@ -14,8 +14,9 @@ const cfg = {
   responseTime: terms.quoteResponseTime,
   phone: contact.phone,
   phoneHref: contact.phoneHref,
+  secondaryPhone: contact.secondaryPhone,
+  secondaryPhoneHref: contact.secondaryPhoneHref,
 };
-const formPending = leads.formAction.includes('[');
 ---
 <Base title="Get Your All-In Price" description="Request a firm, all-in quote for enclosed exotic, luxury or collector car transport. Four short steps; contact details last." crumbs={[{ href: '/quote/', label: 'Quote' }]} hideSticky>
   <section class="page-hero camo-dark quote-hero">
@@ -29,9 +30,6 @@ const formPending = leads.formAction.includes('[');
   <section class="section tight light quote-wrap">
     <div class="container quote-grid">
       <div class="quote-main">
-        {formPending && (
-          <p class="notice">This preview saves your request in your browser only. For a quote, call <a href={`tel:${contact.phoneHref}`}>{contact.phone}</a>.</p>
-        )}
         <form id="quote-form" class="card qf card-camo" method="POST" action={leads.formAction} novalidate data-cfg={JSON.stringify(cfg)}>
           <input type="hidden" name="_subject" value="New message from Impeccable Freight site" />
           <input type="hidden" name="_template" value="table" />
@@ -49,7 +47,7 @@ const formPending = leads.formAction.includes('[');
           <fieldset class="step" data-step="1">
             <legend><h2>Where is it going?</h2></legend>
             <div class="row2">
-              <div class="field"><label for="pickup_zip">Pickup ZIP *</label><input id="pickup_zip" name="pickup_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 60148" data-rule="zip" /><p class="err"></p></div>
+              <div class="field"><label for="pickup_zip">Pickup ZIP *</label><input id="pickup_zip" name="pickup_zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 60601" data-rule="zip" /><p class="err"></p></div>
               <div class="field"><label for="delivery_zip">Delivery ZIP *</label><input id="delivery_zip" name="delivery_zip" inputmode="numeric" maxlength="5" placeholder="Destination ZIP" data-rule="zip" /><p class="err"></p></div>
             </div>
           </fieldset>

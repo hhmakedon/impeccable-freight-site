@@ -129,7 +129,6 @@ export const ops = {
   dealerInvoicing: '[DEALER INVOICING / NET TERMS PLACEHOLDER]',
   claimsProcess: '[CLAIMS PROCESS DETAILS: confirm with counsel/insurer]',
   saferLinkMissing: '[FMCSA SAFER LINK, add once authority is active]',
-  previewLeadNotice: '[PREVIEW BUILD: FormSubmit is not activated yet. This request was saved only in this browser and was not sent.]',
   previewDealerNotice: '[PREVIEW: saved in this browser only; lead destination TODO]',
   previewContactNotice: '[PREVIEW: saved in this browser only; message destination TODO]',
 };
@@ -150,21 +149,11 @@ export const legal = {
   liability: '[LIMITATION OF LIABILITY; GOVERNING LAW: ILLINOIS; DISPUTE RESOLUTION]',
 };
 
+const quoteEndpoint = import.meta.env.QUOTE_FORM_ENDPOINT?.trim() ?? '';
+
 export const leads = {
-  /**
-   * TODO(leads): FormSubmit endpoint for the quote form.
-   * FormSubmit issues a random-string path only after the activation
-   * email is clicked. Use that URL here, e.g. https://formsubmit.co/abc123.
-   * Never put an email address in this value — it would appear in the HTML.
-   * Activation (and the email click) is pending and must be done by the site owner.
-   * Do not submit a test form or call formsubmit.co from this project.
-   *
-   * Until this placeholder is replaced, the quote form does not POST to
-   * FormSubmit; it falls back to a local thank-you redirect.
-   */
-  formAction: 'https://formsubmit.co/[FORMSUBMIT_RANDOM_STRING]',
-  /** Path for FormSubmit's `_next` redirect. Domain is TBD; the quote
-   *  form script expands this to an absolute URL from the current origin. */
+  /** FormSubmit's public endpoint issued after the recipient confirms activation. */
+  formAction: /^https:\/\/formsubmit\.co\/[a-z0-9_-]{16,}$/i.test(quoteEndpoint) ? quoteEndpoint : '',
   nextPath: '/quote/thank-you/',
 };
 

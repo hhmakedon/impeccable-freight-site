@@ -8,33 +8,35 @@ const year = new Date().getFullYear();
 const years = Array.from({ length: year + 2 - 1900 }, (_, i) => year + 1 - i);
 const topMakes = ['Ferrari', 'Lamborghini', 'McLaren', 'Porsche', 'Rolls-Royce', 'Bentley', 'Aston Martin', 'Bugatti', 'Pagani', 'Koenigsegg', 'Mercedes-AMG', 'Maserati', 'Lotus', 'Maybach'];
 const otherMakes = ['Acura', 'Alfa Romeo', 'Audi', 'BMW', 'Cadillac', 'Chevrolet', 'Dodge', 'Ford', 'Genesis', 'Jaguar', 'Land Rover', 'Lexus', 'Lincoln', 'Lucid', 'Mercedes-Benz', 'Nissan', 'Rivian', 'Shelby', 'Tesla', 'Toyota'];
-const cfg = {
-  formAction: leads.formAction,
-  nextPath: sitePath(leads.nextPath),
-  responseTime: terms.quoteResponseTime,
-  phone: contact.phone,
-  phoneHref: contact.phoneHref,
-  secondaryPhone: contact.secondaryPhone,
-  secondaryPhoneHref: contact.secondaryPhoneHref,
-};
 ---
 <Base title="Get Your All-In Price" description="Request a firm, all-in quote for enclosed exotic, luxury or collector car transport. Four short steps; contact details last." crumbs={[{ href: '/quote/', label: 'Quote' }]} hideSticky>
   <section class="page-hero camo-dark quote-hero">
     <div class="container">
       <span class="eyebrow">Your quote</span>
       <h1>Get your all-in price</h1>
-      <p class="lead">About 90 seconds. {pricing.showRanges ? 'Typical ranges are' : 'What affects your price is'} on our <a href={sitePath('/pricing/')} class="link-arrow">pricing page</a>; your firm, all-in quote follows this form, <P v={terms.quoteResponseTime} />.</p>
+      <p class="lead">{leads.formAction ? <>About 90 seconds. {pricing.showRanges ? 'Typical ranges are' : 'What affects your price is'} on our <a href={sitePath('/pricing/')} class="link-arrow">pricing page</a>. We’ll follow up <P v={terms.quoteResponseTime} />.</> : 'Email or call us with your pickup ZIP, delivery ZIP, and vehicle details.'}</p>
     </div>
   </section>
 
   <section class="section tight light quote-wrap">
     <div class="container quote-grid">
       <div class="quote-main">
-        <form id="quote-form" class="card qf card-camo" method="POST" action={leads.formAction} novalidate data-cfg={JSON.stringify(cfg)}>
-          <input type="hidden" name="_subject" value="New message from Impeccable Freight site" />
+        {!leads.formAction && (
+          <div class="card card-camo">
+            <h2>Request a quote by email or phone</h2>
+            <p>Online quote submissions are temporarily unavailable.</p>
+            <div class="btn-row">
+              <a class="btn btn-gold" href={`mailto:${contact.email}?subject=Vehicle%20transport%20quote`}>Email a quote request</a>
+              <a class="btn btn-outline" href={`tel:${contact.phoneHref}`}>Call {contact.phone}</a>
+            </div>
+          </div>
+        )}
+        {leads.formAction && <noscript><p class="notice">Enable JavaScript to use the form, or email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p></noscript>}
+        <form id="quote-form" class="card qf card-camo" method="POST" action={leads.formAction || undefined} hidden={!leads.formAction} novalidate>
+          <input type="hidden" name="_subject" value="New quote request from Impeccable Freight" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="site" value="Impeccable Freight" />
-          <input type="hidden" name="_next" value={cfg.nextPath} />
+          <input type="hidden" name="_next" value={sitePath(leads.nextPath)} />
           <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
 
           <ol class="progress" aria-label="Quote progress">
@@ -95,7 +97,7 @@ const cfg = {
         </form>
       </div>
 
-      <aside class="summary" aria-label="Your shipment summary">
+      <aside class="summary" aria-label="Your shipment summary" hidden={!leads.formAction}>
         <details open class="sum-box card card-camo">
           <summary><span class="eyebrow" style="margin:0">Your shipment</span><span class="sum-toggle small muted">Show</span></summary>
           <dl id="sum">
@@ -115,20 +117,7 @@ const cfg = {
 </Base>
 
 <script>
-  /**
-   * Quote form controller (vanilla TS, no dependencies).
-   * Multi-step UX; the form itself is a standard FormSubmit POST
-   * (method=POST, exact field names, hidden _subject/_template/site/_next/_honey).
-   *
-   * TODO(leads): replace leads.formAction in src/config.ts with the
-   * FormSubmit random-string URL after the site owner completes activation.
-   * Until then, do not POST to FormSubmit; fall back to a local thank-you
-   * redirect (optional localStorage copy under "impeccable_leads").
-   * Never put an email address in the form action.
-   */
-  type Cfg = { formAction: string; nextPath: string; responseTime: string; phone: string; phoneHref: string };
   const form = document.getElementById('quote-form') as HTMLFormElement;
-  const cfg: Cfg = JSON.parse(form.dataset.cfg || '{}');
   const steps = [...form.querySelectorAll<HTMLFieldSetElement>('.step')];
   const back = document.getElementById('back') as HTMLButtonElement;
   const next = document.getElementById('next') as HTMLButtonElement;
@@ -137,7 +126,7 @@ const cfg = {
   let step = 1;
 
   const nextInput = form.querySelector<HTMLInputElement>('input[name="_next"]')!;
-  if (cfg.nextPath) nextInput.value = new URL(cfg.nextPath, location.origin).href;
+  nextInput.value = new URL(nextInput.value, location.origin).href;
 
   const makeSel = document.getElementById('car_make') as HTMLSelectElement;
   const makeOtherWrap = form.querySelector<HTMLElement>('.make-other')!;
@@ -161,7 +150,7 @@ const cfg = {
     if (el.matches('[data-rule=radio]')) el.classList.toggle('invalid', !!msg);
   }
   function check(el: HTMLElement): boolean {
-    if (el.closest('[hidden]')) return true;
+    if (el === makeOther && makeOtherWrap.hidden) return true;
     const rule = el.dataset.rule!; let ok = true;
     const v = (el as HTMLInputElement).value?.trim?.() ?? '';
     if (rule === 'zip') ok = /^\d{5}$/.test(v);
@@ -243,13 +232,14 @@ const cfg = {
   if (from && to && /^\d{5}$/.test(from) && /^\d{5}$/.test(to)) show(2); else show(1);
   updateSummary();
 
-  // ---------- submit: native FormSubmit POST once the random string is set ----------
-  function formSubmitReady(action: string) {
-    const a = action.trim();
-    return a.startsWith('https://formsubmit.co/') && !a.includes('[') && !a.includes('@');
-  }
+  window.addEventListener('pageshow', () => {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Get my all-in price';
+  });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (!form.hasAttribute('action') || submitBtn.disabled) return;
     for (let n = 1; n <= STEPS; n++) {
       if (!validateStep(n)) { show(n); validateStep(n); (form.querySelector('.form-err') as HTMLElement).textContent = 'Please complete the highlighted fields.'; return; }
     }
@@ -262,20 +252,8 @@ const cfg = {
       makeSel.appendChild(opt);
     }
 
-    const action = form.getAttribute('action') || cfg.formAction || '';
-    if (!formSubmitReady(action)) {
-      // TODO(leads): fallback only. Do not POST to the placeholder FormSubmit URL.
-      const lead = { submittedAt: new Date().toISOString(), ...collect() };
-      try {
-        const store = JSON.parse(localStorage.getItem('impeccable_leads') || '[]'); store.push(lead);
-        localStorage.setItem('impeccable_leads', JSON.stringify(store));
-      } catch { /* private mode */ }
-      console.log('[Impeccable Freight] Quote lead (preview: FormSubmit not activated, stored locally, not sent):', lead);
-      location.href = nextInput.value || cfg.nextPath;
-      return;
-    }
     submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
-    form.submit(); // native POST; does not re-fire this handler
+    HTMLFormElement.prototype.submit.call(form);
   });
 </script>
 

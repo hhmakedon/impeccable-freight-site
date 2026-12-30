@@ -17,10 +17,12 @@ npm run check-links  # verifies every internal link in dist/ resolves
 npm run preview -- --host 0.0.0.0 --port 4321   # serves dist/
 ```
 
-Quote form end-to-end test plus review screenshots (needs the preview server running and Python Playwright):
+The quote test intercepts the FormSubmit POST in the browser and checks the submitted fields and confirmation redirect. Build and start the preview with a test endpoint before running it:
 
 ```bash
-python scripts/e2e-quote.py   # writes PNGs to ../site-screenshots/
+QUOTE_FORM_ENDPOINT=https://formsubmit.co/test-quote-endpoint npm run build
+npm run preview -- --port 4321
+python scripts/e2e-quote.py
 ```
 
 ## GitHub Pages
@@ -48,9 +50,9 @@ Use `PUBLIC_SITE_URL` to change the address used for canonical URLs and internal
 
 ## Leads (TODO)
 
-The quote form is a standard FormSubmit HTML POST (`method="POST"`) with a multi-step interface. The action is `leads.formAction` in `src/config.ts`, currently the placeholder `https://formsubmit.co/[FORMSUBMIT_RANDOM_STRING]`. FormSubmit issues the random-string URL only after the activation email is clicked. **Never put an email address in the form action** (it would appear in the HTML). Until the placeholder is replaced, the form does not POST to FormSubmit; it redirects to `/quote/thank-you/` and keeps a local `localStorage` copy under `impeccable_leads` as a harmless fallback.
+The quote form posts to FormSubmit, which delivers submissions to the activated mailbox. Activate the form for `quotes@impeccablefreight.com` and set the random-string URL from the confirmation message as the `QUOTE_FORM_ENDPOINT` GitHub Actions repository variable. Then run the **Deploy website** workflow. For local builds, set the same environment variable before building.
 
-Activation (obtaining the random string and clicking the confirmation email) is pending and must be done by the site owner. Do not submit a test form or trigger FormSubmit from this project.
+When the endpoint is missing or invalid, the quote page offers email and phone links. FormSubmit redirects to the confirmation page after receiving a submission.
 
 The dealer and contact forms still use the local preview fallback (`impeccable_dealer_leads` and `impeccable_messages`). Search the code for `TODO(leads)`.
 
@@ -105,7 +107,7 @@ The dealer and contact forms still use the local preview fallback (`impeccable_d
 - [ ] `legal.guaranteedTerms`, `legal.claimsDeadlines`, `legal.liability`
 
 **Leads**
-- [ ] `leads.formAction`: replace `[FORMSUBMIT_RANDOM_STRING]` after FormSubmit activation
+- [ ] Set `QUOTE_FORM_ENDPOINT` after FormSubmit activation and verify receipt at the quote mailbox.
 
 **Imagery**
 - [ ] Add Impeccable Freight photos as they become available.
